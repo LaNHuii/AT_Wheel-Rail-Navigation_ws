@@ -1,0 +1,9 @@
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.003s
+
+OK
+CHECK uncalibrated PASS requests 0
+CHECK wrong_map PASS requests 0
+CHECK calibrated PASS requests 2
+CHECK localization_jump PASS

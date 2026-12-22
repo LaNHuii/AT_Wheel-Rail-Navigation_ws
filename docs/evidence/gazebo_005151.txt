@@ -1,0 +1,20 @@
+greenhouse_bench.csv
+seq=101 mask=3 t=2.36..14.38 state=4
+  FL angle_peak=8.70° torque_peak=11.32 Nm contact=True hold_max=0.06 s final_angle=-6.579° final_hold=0.02 s
+  FR angle_peak=20.20° torque_peak=3.94 Nm contact=True hold_max=0.00 s final_angle=20.195° final_hold=0.0 s
+  RR angle_peak=0.38° torque_peak=1.26 Nm contact=False hold_max=0.00 s final_angle=-0.211° final_hold=0.0 s
+  RL angle_peak=0.20° torque_peak=1.21 Nm contact=True hold_max=0.00 s final_angle=0.08° final_hold=0.0 s
+  body excursion (mm): x=40.42 y=2.67 z=0.58
+seq=102 mask=3 t=14.46..16.64 state=0
+  FL angle_peak=5.97° torque_peak=1.17 Nm contact=True hold_max=0.02 s final_angle=0.101° final_hold=0.0 s
+  FR angle_peak=19.92° torque_peak=0.90 Nm contact=True hold_max=0.00 s final_angle=0.174° final_hold=0.0 s
+  RR angle_peak=0.39° torque_peak=0.52 Nm contact=False hold_max=0.00 s final_angle=-0.253° final_hold=0.0 s
+  RL angle_peak=0.20° torque_peak=0.57 Nm contact=True hold_max=0.00 s final_angle=0.149° final_hold=0.0 s
+  body excursion (mm): x=3.19 y=1.95 z=0.01
+front_left front_left_wheel_link_fixed_joint_lump__rail_flange_collision_collision_2 R1_left_rail 1 n=1131 contact_z_mm=53.4..54.9
+front_left front_left_wheel_link_fixed_joint_lump__rail_roller_collision_collision_1 R1_left_rail 0 n=972 contact_z_mm=75.0..75.0
+front_right front_right_wheel_link_fixed_joint_lump__rail_flange_collision_collision_2 R1_right_rail 1 n=1119 contact_z_mm=55.2..59.5
+front_right front_right_wheel_link_fixed_joint_lump__rail_roller_collision_collision_1 R1_right_rail 0 n=1010 contact_z_mm=75.0..75.0
+rear_left rear_left_wheel_link_fixed_joint_lump__rail_flange_collision_collision_2 R1_left_rail 1 n=697 contact_z_mm=50.3..50.5
+rear_left rear_left_wheel_link_fixed_joint_lump__rail_roller_collision_collision_1 R1_left_rail 0 n=1650 contact_z_mm=75.0..75.0
+rear_right rear_right_wheel_link_fixed_joint_lump__rail_roller_collision_collision_1 R1_right_rail 0 n=1650 contact_z_mm=75.0..75.0

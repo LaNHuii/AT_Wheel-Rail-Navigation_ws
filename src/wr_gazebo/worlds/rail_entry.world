@@ -41,14 +41,14 @@
 
     <model name="left_entry_ramp">
       <static>true</static>
-      <pose>-1.0 0.30 0.010 0 1.4994888620 0</pose>
+      <pose>-1.10 0.30 0.0375 0 1.535102015 0</pose>
       <link name="rail_link">
         <collision name="rail_collision">
-          <geometry><cylinder><radius>0.025</radius><length>0.7017834424</length></cylinder></geometry>
+          <geometry><cylinder><radius>0.025</radius><length>0.700446286</length></cylinder></geometry>
           <surface><friction><ode><mu>0.60</mu><mu2>20.0</mu2><fdir1>0 0 1</fdir1></ode></friction></surface>
         </collision>
         <visual name="rail_visual">
-          <geometry><cylinder><radius>0.025</radius><length>0.7017834424</length></cylinder></geometry>
+          <geometry><cylinder><radius>0.025</radius><length>0.700446286</length></cylinder></geometry>
           <material><ambient>0.28 0.30 0.32 1</ambient><diffuse>0.45 0.48 0.52 1</diffuse></material>
         </visual>
       </link>
@@ -56,14 +56,14 @@
 
     <model name="right_entry_ramp">
       <static>true</static>
-      <pose>-1.0 -0.30 0.010 0 1.4994888620 0</pose>
+      <pose>-1.10 -0.30 0.0375 0 1.535102015 0</pose>
       <link name="rail_link">
         <collision name="rail_collision">
-          <geometry><cylinder><radius>0.025</radius><length>0.7017834424</length></cylinder></geometry>
+          <geometry><cylinder><radius>0.025</radius><length>0.700446286</length></cylinder></geometry>
           <surface><friction><ode><mu>0.60</mu><mu2>20.0</mu2><fdir1>0 0 1</fdir1></ode></friction></surface>
         </collision>
         <visual name="rail_visual">
-          <geometry><cylinder><radius>0.025</radius><length>0.7017834424</length></cylinder></geometry>
+          <geometry><cylinder><radius>0.025</radius><length>0.700446286</length></cylinder></geometry>
           <material><ambient>0.28 0.30 0.32 1</ambient><diffuse>0.45 0.48 0.52 1</diffuse></material>
         </visual>
       </link>
@@ -71,7 +71,7 @@
 
     <model name="left_rail">
       <static>true</static>
-      <pose>1.75 0.30 0.035 0 1.57079632679 0</pose>
+      <pose>1.75 0.30 0.050 0 1.57079632679 0</pose>
       <link name="rail_link">
         <collision name="rail_collision">
           <geometry><cylinder><radius>0.025</radius><length>5.0</length></cylinder></geometry>
@@ -86,7 +86,7 @@
 
     <model name="right_rail">
       <static>true</static>
-      <pose>1.75 -0.30 0.035 0 1.57079632679 0</pose>
+      <pose>1.75 -0.30 0.050 0 1.57079632679 0</pose>
       <link name="rail_link">
         <collision name="rail_collision">
           <geometry><cylinder><radius>0.025</radius><length>5.0</length></cylinder></geometry>
@@ -95,6 +95,29 @@
         <visual name="rail_visual">
           <geometry><cylinder><radius>0.025</radius><length>5.0</length></cylinder></geometry>
           <material><ambient>0.28 0.30 0.32 1</ambient><diffuse>0.45 0.48 0.52 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 直轨段下方的承托座；入口斜轨从地面高度过渡到该架高段。 -->
+    <model name="rail_supports">
+      <static>true</static>
+      <link name="support_link">
+        <collision name="left_support">
+          <pose>1.75 0.30 0.0125 0 0 0</pose>
+          <geometry><box><size>5.0 0.040 0.025</size></box></geometry>
+        </collision>
+        <visual name="left_support_visual">
+          <pose>1.75 0.30 0.0125 0 0 0</pose>
+          <geometry><box><size>5.0 0.040 0.025</size></box></geometry>
+        </visual>
+        <collision name="right_support">
+          <pose>1.75 -0.30 0.0125 0 0 0</pose>
+          <geometry><box><size>5.0 0.040 0.025</size></box></geometry>
+        </collision>
+        <visual name="right_support_visual">
+          <pose>1.75 -0.30 0.0125 0 0 0</pose>
+          <geometry><box><size>5.0 0.040 0.025</size></box></geometry>
         </visual>
       </link>
     </model>

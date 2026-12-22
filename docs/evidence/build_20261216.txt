@@ -1,0 +1,33 @@
+Starting >>> wr_interfaces
+Starting >>> wr_description
+Finished <<< wr_description [0.07s]
+Starting >>> wr_loop_closure
+Finished <<< wr_loop_closure [0.12s]
+Finished <<< wr_interfaces [0.31s]
+Starting >>> wr_person_following
+Starting >>> wr_chassis_gateway
+Finished <<< wr_chassis_gateway [0.24s]
+Starting >>> wr_global_navigation
+Finished <<< wr_person_following [0.70s]
+Starting >>> wr_localization
+Finished <<< wr_global_navigation [0.60s]
+Starting >>> wr_rail_perception
+Finished <<< wr_localization [0.59s]
+Starting >>> wr_task_manager
+Finished <<< wr_task_manager [0.10s]
+Starting >>> wr_rail_controller
+Finished <<< wr_rail_perception [0.69s]
+Starting >>> wr_lidar_safety
+Finished <<< wr_rail_controller [0.59s]
+Starting >>> wr_runtime_monitor
+Finished <<< wr_lidar_safety [0.59s]
+Starting >>> wr_swerve_controller
+Finished <<< wr_swerve_controller [0.11s]
+Starting >>> wr_gazebo
+Finished <<< wr_gazebo [0.13s]
+Finished <<< wr_runtime_monitor [0.57s]
+Starting >>> wr_bringup
+Finished <<< wr_bringup [0.62s]
+
+Summary: 15 packages finished [3.65s]
+Build complete. Overlay: /tmp/wr_greenhouse_1000/install/setup.bash

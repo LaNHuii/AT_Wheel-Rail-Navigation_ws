@@ -14,5 +14,6 @@
   <depend>wr_interfaces</depend>
   <test_depend>python3-pytest</test_depend>
 
+  <exec_depend>wr_person_following</exec_depend>
   <export><build_type>ament_python</build_type></export>
 </package>

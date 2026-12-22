@@ -7,8 +7,11 @@
   <license>Apache-2.0</license>
   <buildtool_depend>ament_cmake</buildtool_depend>
   <exec_depend>controller_manager</exec_depend>
-  <exec_depend>gazebo_msgs</exec_depend>
-  <exec_depend>gazebo_ros</exec_depend>
+  <depend>gazebo_msgs</depend>
+  <depend>gazebo_dev</depend>
+  <depend>rclcpp</depend>
+  <depend>gazebo_ros</depend>
+  <exec_depend>gazebo_plugins</exec_depend>
   <exec_depend>gazebo_ros2_control</exec_depend>
   <exec_depend>geometry_msgs</exec_depend>
   <exec_depend>joint_state_broadcaster</exec_depend>
@@ -26,5 +29,12 @@
   <exec_depend>wr_person_following</exec_depend>
   <exec_depend>wr_task_manager</exec_depend>
   <exec_depend>xacro</exec_depend>
+  <exec_depend>wr_global_navigation</exec_depend>
+  <exec_depend>wr_rail_perception</exec_depend>
+  <exec_depend>nav2_msgs</exec_depend>
+  <exec_depend>action_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
   <export><build_type>ament_cmake</build_type></export>
 </package>

@@ -1,0 +1,17 @@
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.034s
+
+OK
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK
+E05 descriptors 427
+E05 descriptors 427
+/home/lan/.local/lib/python3.10/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+polar Counter({'weak': 7, 'ambiguous': 3, 'review': 2}) median overlap 0.6188
+combined Counter({'ambiguous': 8, 'review': 4}) median overlap 0.948
+complete

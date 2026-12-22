@@ -1,0 +1,83 @@
+Report directory /home/lan/文档/ChatGPT/蓝景晖-轮轨/AT_Wheel-Rail-Navigation_ws/log/offline_20261217_002409_450H
+Mission cases completed 14
+Starting >>> wr_interfaces
+Starting >>> wr_description
+Finished <<< wr_description [0.09s]
+Starting >>> wr_loop_closure
+Finished <<< wr_loop_closure [0.14s]
+Finished <<< wr_interfaces [0.42s]
+Starting >>> wr_person_following
+Starting >>> wr_chassis_gateway
+Finished <<< wr_chassis_gateway [0.30s]
+Starting >>> wr_global_navigation
+Finished <<< wr_person_following [0.75s]
+Starting >>> wr_localization
+Finished <<< wr_global_navigation [0.65s]
+Starting >>> wr_rail_perception
+Finished <<< wr_localization [0.65s]
+Starting >>> wr_task_manager
+Finished <<< wr_task_manager [0.12s]
+Starting >>> wr_rail_controller
+Finished <<< wr_rail_perception [0.75s]
+Starting >>> wr_lidar_safety
+Finished <<< wr_rail_controller [0.66s]
+Starting >>> wr_runtime_monitor
+Finished <<< wr_lidar_safety [0.65s]
+Starting >>> wr_swerve_controller
+Finished <<< wr_swerve_controller [0.13s]
+Starting >>> wr_gazebo
+Finished <<< wr_gazebo [0.17s]
+Finished <<< wr_runtime_monitor [0.68s]
+Starting >>> wr_bringup
+Finished <<< wr_bringup [0.68s]
+
+Summary: 15 packages finished [4.16s]
+Build complete. Overlay: /tmp/wr_greenhouse_1000/install/setup.bash
+........................................................................ [ 42%]
+........................................................................ [ 85%]
+........................                                                 [100%]
+=============================== warnings summary ===============================
+../../../../../../opt/ros/humble/local/lib/python3.10/dist-packages/xacro/__init__.py:115
+  /opt/ros/humble/local/lib/python3.10/dist-packages/xacro/__init__.py:115: DeprecationWarning: private variables, such as '_ConstructUnits__ConstructUnitsValue', will be normal attributes in 3.11
+    __ConstructUnitsValue = collections.namedtuple('__ConstructUnitsValue', ['tag', 'conversion_constant'])
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+168 passed, 1 warning in 1.40s
+Internal ctest changing into directory: BUILD_ROOT/build/wr_chassis_gateway
+Test project BUILD_ROOT/build/wr_chassis_gateway
+    Start 1: test_velocity_limiter
+1/2 Test #1: test_velocity_limiter ............   Passed    0.05 sec
+    Start 2: test_can_protocol
+2/2 Test #2: test_can_protocol ................   Passed    0.05 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+gtest    =   0.10 sec*proc (2 tests)
+
+Total Test time (real) =   0.10 sec
+Internal ctest changing into directory: BUILD_ROOT/build/wr_loop_closure
+Test project BUILD_ROOT/build/wr_loop_closure
+    Start 1: test_scan_context
+1/2 Test #1: test_scan_context ................   Passed    0.05 sec
+    Start 2: test_pose_graph
+2/2 Test #2: test_pose_graph ..................   Passed    0.06 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+gtest    =   0.11 sec*proc (2 tests)
+
+Total Test time (real) =   0.11 sec
+Internal ctest changing into directory: BUILD_ROOT/build/wr_swerve_controller
+Test project BUILD_ROOT/build/wr_swerve_controller
+    Start 1: test_swerve_kinematics
+1/1 Test #1: test_swerve_kinematics ...........   Passed    0.05 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+gtest    =   0.05 sec*proc (1 test)
+
+Total Test time (real) =   0.05 sec
+All requested offline checks finished. No physical entry or Nav2 execution.

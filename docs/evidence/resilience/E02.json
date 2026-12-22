@@ -1,0 +1,26 @@
+{
+  "messages": 3037,
+  "invalid": {},
+  "timing": {
+    "/livox/lidar": {
+      "samples": 144,
+      "max_gap_ms": 101.17,
+      "median_ms": 99.989,
+      "nonincreasing": 0
+    },
+    "/livox/imu": {
+      "samples": 2893,
+      "max_gap_ms": 9.645,
+      "median_ms": 4.977,
+      "nonincreasing": 0
+    },
+    "nearest_imu_p99_ms": 1.514
+  },
+  "issues": [],
+  "vehicle": false,
+  "topics": {
+    "/livox/imu": 2893,
+    "/livox/lidar": 144
+  },
+  "approved_for_robot": false
+}

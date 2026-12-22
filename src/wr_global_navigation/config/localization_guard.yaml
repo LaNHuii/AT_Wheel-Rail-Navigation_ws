@@ -1,0 +1,9 @@
+# 返航只接受已加载地图且协方差、时间均满足要求的全局位姿。
+global_localization_guard:
+  ros__parameters:
+    map_frame: map
+    pose_timeout: 0.50
+    max_position_stddev: 0.50
+    max_yaw_stddev: 0.35
+    backend: amcl_baseline
+    publish_rate: 10.0

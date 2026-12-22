@@ -1,0 +1,4 @@
+strict radius 0.6095900261651268 free 41717 centers 82 components 4 largest 39 home_component 0
+trial radius 0.6095900261651268 free 70247 centers 4892 components 32 largest 2580 home_component 87
+side Smac2D original path check ('clearance_failed', np.float64(18.70243866176396), np.float64(-0.36751243819585094))
+side NavFn original path check ('clearance_failed', np.float64(17.76083119097633), np.float64(-0.35196197719691363))

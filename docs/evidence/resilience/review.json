@@ -1,0 +1,17 @@
+{
+  "review_samples": 122,
+  "reference_count": 0,
+  "relative_time_s": [
+    31.8,
+    67.5
+  ],
+  "median_separation_m": 4.00790175,
+  "abs_step_delta_p95_m": [
+    0.2018490208194641,
+    0.04933516040276208
+  ],
+  "free_area_m2": 822.77,
+  "unknown_fraction": 0.7394062244062244,
+  "free_cells_disputed_by_strict_map": 1018,
+  "approved_for_robot": false
+}

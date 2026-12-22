@@ -134,3 +134,44 @@ def test_too_close_never_commands_blind_reverse():
     data.nearest_body_distance = 0.15
     output = logic.update(data)
     assert output.vx == 0.0
+
+
+def test_affected_target_cannot_trigger_bypass():
+    for key,value in [('activity',ACTIVITY_DEPOSITING), ('position_x',-1.),
+                      ('nearest_body_distance',.18), ('lateral_offset',float('nan'))]:
+        d=ready()
+        d.forward_path_blocked=d.bypass_active=True
+        d.suggested_lateral_velocity=.05
+        setattr(d,key,value)
+        o=started().update(d)
+        assert (o.vx,o.vy,o.wz)==(0.,0.,0.)
+
+
+def test_recovery_needs_three_distinct_measurements_in_session():
+    l=started()
+    l.update(ready())
+    d=ready()
+    d.target_state=2
+    l.update(d)
+    d=ready()
+    d.target_session_id=8
+    assert l.update(d).state==WAITING_FOR_TARGET
+    d=ready()
+    for t in (1,1,1,2):
+        d.observation_ns=t
+        assert l.update(d).state==WAITING_FOR_TARGET
+    d.observation_ns=3
+    assert l.update(d).state==FOLLOWING
+
+
+def test_sensor_loss_does_not_allow_identity_change():
+    l=started()
+    d=ready()
+    l.update(d)
+    d.target_state=TARGET_SENSOR_FAULT
+    l.update(d)
+    d.target_state=TARGET_TRACKED
+    d.binding_id+=1
+    for t in range(1,8):
+        d.observation_ns=t
+        assert l.update(d).state==WAITING_FOR_TARGET

@@ -1,0 +1,13 @@
+Approximate flat-road model, synthetic lidar, no Gazebo server, rail contact or hardware.
+Gazebo ODE library: True direct velocity: True
+start 0.11438 -0.05472
+  0.00 lateral_mm=+114.38 yaw_mrad=-54.72 vy=+0.0000 wz=+0.0000 confirming alignment residual
+  0.20 lateral_mm=+114.38 yaw_mrad=-54.72 vy=+0.0480 wz=-0.0229 encoder correction
+  2.70 lateral_mm=+60.57 yaw_mrad=+8.36 vy=+0.0000 wz=+0.0000 settling steering before new scan
+  3.70 lateral_mm=+34.23 yaw_mrad=-17.21 vy=+0.0480 wz=-0.0240 encoder correction
+  5.20 lateral_mm=+27.67 yaw_mrad=+23.96 vy=+0.0000 wz=+0.0000 settling steering before new scan
+  7.00 lateral_mm=+1.30 yaw_mrad=-0.93 vy=+0.0000 wz=+0.0000 
+FORWARD 7.00s corrections=2 peak_abs_x_mm=10.81
+Peak abs residual during pure lateral command (mm, mrad) 0.00 0.00
+APPROACH 13.55s forward_m=0.396 worst_axle_mm=1.63
+Reached final straight approach: 1 / 1

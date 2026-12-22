@@ -1,0 +1,20 @@
+旧启动参数分组（按实际加载顺序）
+section 0 /**
+use_sim_time=1
+auto_start_probe=0
+hard_effort_limit=35
+initial_mode=0
+use_simulated_joint_effort=1
+section 1 rail_controller
+use_sim_time=1
+initial_mode=1
+auto_start_probe=1
+hard_effort_limit=3
+
+修订后由 launch 生成的控制器参数（Humble rcl 解析）
+section 0 /**
+auto_start_probe=0
+hard_effort_limit=35
+initial_mode=0
+use_sim_time=1
+use_simulated_joint_effort=1

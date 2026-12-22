@@ -17,4 +17,6 @@ bool[4] contact_confirmed
 float32[4] steering_angle
 float32[4] steering_velocity
 float32[4] steering_torque
+float32[4] torque_jump
+float32[4] contact_hold_time
 string reason

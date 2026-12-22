@@ -1,0 +1,31 @@
+{
+  "messages": 25004,
+  "invalid": {},
+  "timing": {
+    "/livox/lidar": {
+      "samples": 1191,
+      "max_gap_ms": 104.687,
+      "median_ms": 99.971,
+      "nonincreasing": 0
+    },
+    "/livox/imu": {
+      "samples": 23813,
+      "max_gap_ms": 11.568,
+      "median_ms": 4.896,
+      "nonincreasing": 0
+    }
+  },
+  "issues": [
+    "missing /tf_static",
+    "missing or short /chassis_state",
+    "missing or short /wheel/odometry"
+  ],
+  "vehicle": true,
+  "topics": {
+    "/livox/imu": 23813,
+    "/livox/lidar": 1191,
+    "/chassis_state": 0,
+    "/wheel/odometry": 0
+  },
+  "approved_for_robot": false
+}

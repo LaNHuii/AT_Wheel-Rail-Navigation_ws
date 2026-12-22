@@ -18,7 +18,8 @@ TEST(CanProtocol, EncodesChassisCommandWithStableLayout)
   command.wz = 0.5F;
   const auto frame = cp::encode(command);
   EXPECT_EQ(frame.id, cp::kIdChassisCommand);
-  EXPECT_EQ(frame.length, 28);
+  EXPECT_EQ(frame.length, 32);
+  for (int i = 28; i < 32; ++i) {EXPECT_EQ(frame.data[i], 0);}
   EXPECT_EQ(frame.data[0], cp::kProtocolVersion);
   EXPECT_EQ(frame.data[1], static_cast<std::uint8_t>(cp::MessageType::kChassisCommand));
   EXPECT_EQ(frame.data[4], 0x44);
@@ -106,4 +107,22 @@ TEST(CanProtocol, SteeringTaskCarriesIndependentFrameAndTaskSequences)
   EXPECT_EQ(frame.data[8], 7);
   EXPECT_EQ(frame.data[12], 4);
   EXPECT_EQ(frame.data[13], 1);
+}
+
+TEST(CanProtocol, RejectsLogicalLengthFlagsAndPadding)
+{
+  cp::ChassisState state;
+  cp::CanFdFrame f;
+  f.id = cp::kIdChassisState;
+  f.data[0] = 1;
+  f.data[1] = 0x20;
+  f.length = 52;
+  EXPECT_FALSE(cp::decode(f, state));
+  f.length = 64;
+  EXPECT_TRUE(cp::decode(f, state));
+  f.data[2] = 1;
+  EXPECT_FALSE(cp::decode(f, state));
+  f.data[2] = 0;
+  f.data[63] = 1;
+  EXPECT_FALSE(cp::decode(f, state));
 }

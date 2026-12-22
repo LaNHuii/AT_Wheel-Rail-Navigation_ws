@@ -80,12 +80,13 @@ bool SocketCanTransport::is_open() const
 
 bool SocketCanTransport::send(const can_protocol::CanFdFrame & frame) const
 {
-  if (socket_ < 0 || frame.length > can_protocol::kMaxDataLength) {
+  if (socket_ < 0 || frame.id > CAN_SFF_MASK || frame.length > can_protocol::kMaxDataLength) {
     return false;
   }
   struct canfd_frame wire {};
   wire.can_id = frame.id & CAN_SFF_MASK;
   wire.len = frame.length;
+  wire.flags = CANFD_BRS;
   std::copy_n(frame.data.begin(), frame.length, wire.data);
   return ::write(socket_, &wire, CANFD_MTU) == CANFD_MTU;
 }
@@ -100,7 +101,8 @@ bool SocketCanTransport::receive(can_protocol::CanFdFrame & frame) const
   if (bytes < 0 && (errno == EAGAIN || errno == EWOULDBLOCK)) {
     return false;
   }
-  if (bytes != CANFD_MTU || (wire.can_id & (CAN_EFF_FLAG | CAN_RTR_FLAG | CAN_ERR_FLAG))) {
+  if (bytes != CANFD_MTU || !(wire.flags & CANFD_BRS) || wire.len > CANFD_MAX_DLEN ||
+    (wire.can_id & (CAN_EFF_FLAG | CAN_RTR_FLAG | CAN_ERR_FLAG))) {
     return false;
   }
   frame = can_protocol::CanFdFrame{};

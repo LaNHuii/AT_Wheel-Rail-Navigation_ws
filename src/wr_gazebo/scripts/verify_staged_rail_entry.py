@@ -7,7 +7,11 @@ import time
 import rclpy
 from geometry_msgs.msg import Twist
 from wr_interfaces.msg import RailClampCommand, RailClampFeedback
-from wr_rail_controller.transition_logic import FixedFrontStagedEntryPolicy
+from wr_rail_controller.runtime_transition import (
+    RuntimeRailTransition,
+    RuntimeTransitionConfig,
+    RuntimeTransitionInput,
+)
 
 from verify_rail_entry_closed_loop import ClosedLoopEntryVerifier
 
@@ -42,8 +46,24 @@ class StagedEntryVerifier(ClosedLoopEntryVerifier):
         self.request_publisher.publish(message)
 
     def run_staged_entry(self, timeout):
-        policy = FixedFrontStagedEntryPolicy()
+        # 演示与实车 Action 节点复用同一套 RuntimeRailTransition，
+        # 避免验收脚本维护第二套进轨编排器并“自己证明自己”。
+        policy = RuntimeRailTransition(
+            'enter', RuntimeTransitionConfig(
+                alignment_samples=15,
+                lateral_tolerance=0.004,
+                heading_tolerance=0.010,
+                front_probe_entry_x=0.20,
+                align_lateral_gain=2.5,
+                align_heading_gain=3.0,
+                max_align_vy=0.06,
+                max_align_wz=0.20,
+                approach_speed=0.08,
+                rear_advance_speed=0.15,
+                rear_advance_distance=0.70,
+            ))
         observed_phases = []
+        initial_x = self.snapshot()['x']
         end_time = time.monotonic() + timeout
         while time.monotonic() < end_time:
             rclpy.spin_once(self, timeout_sec=0.02)
@@ -55,9 +75,20 @@ class StagedEntryVerifier(ClosedLoopEntryVerifier):
             contacts = (
                 tuple(self.feedback.contact_confirmed)
                 if self.feedback else (False, False, False, False))
-            result = policy.update(
-                state['x'] - ENTRY_X, state['y'], state['yaw'],
-                feedback_state, feedback_mask, contacts)
+            longitudinal = state['x'] - ENTRY_X
+            result = policy.update(RuntimeTransitionInput(
+                estimate_valid=True,
+                # Runtime 状态机使用“车体到前轮探测点的剩余距离”；
+                # 本 Gazebo 场景以 longitudinal=0.15 m 作为前轮停点。
+                entry_x=0.20 + (0.15 - longitudinal),
+                lateral_error=-state['y'],
+                heading_error=-state['yaw'],
+                traversable=True,
+                clamp_state=feedback_state,
+                clamp_mask=feedback_mask,
+                contacts=contacts,
+                travelled=max(0.0, state['x'] - initial_x),
+            ))
             if not observed_phases or observed_phases[-1] != result.phase:
                 observed_phases.append(result.phase)
                 print(f'staged entry phase: {result.phase}')
@@ -87,7 +118,7 @@ def main():
         node.zero_for(1.0)
         state = node.snapshot()
         required = {
-            'front_probe', 'front_release', 'rear_advance',
+            'front_probe', 'rear_advance',
             'final_probe', 'confirmed',
         }
         failures = []
@@ -96,12 +127,17 @@ def main():
         if not required.issubset(phases):
             failures.append('missing staged phases: ' + ', '.join(sorted(required - set(phases))))
         if min(state['clearances'].values()) <= 0.002:
-            failures.append('not all four tyres are clear of the concrete after final proof')
+            clearance_text = ', '.join(
+                f'{name}={value * 1000.0:.1f} mm'
+                for name, value in state['clearances'].items())
+            failures.append(
+                'not all four tyres are clear of the concrete after final proof: '
+                + clearance_text)
         if failures:
             for failure in failures:
                 print(f'FAIL: {failure}')
             return 1
-        print('STAGED_FIXED_FRONT_RAIL_ENTRY_VERIFICATION_PASSED')
+        print('STAGED_RUNTIME_RAIL_ENTRY_VERIFICATION_PASSED')
         return 0
     finally:
         node.publisher.publish(Twist())

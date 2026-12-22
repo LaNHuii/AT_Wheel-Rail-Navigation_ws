@@ -45,14 +45,7 @@ def test_fixed_front_entry_requires_front_then_four_module_proof():
     front_ok = policy.update(
         0.2, 0.0, 0.0, CLAMP_PROBE_CONFIRMED, FRONT_PAIR_MASK,
         (True, True, False, False))
-    assert front_ok.phase == 'front_release' and not front_ok.done
-    release = policy.update(
-        0.2, 0.0, 0.0, CLAMP_PROBE_CONFIRMED, FRONT_PAIR_MASK,
-        (True, True, False, False))
-    assert (release.clamp_action, release.module_mask) == (
-        CLAMP_RELEASE, FRONT_PAIR_MASK)
-    assert policy.update(
-        0.2, 0.0, 0.0, CLAMP_IDLE).phase == 'rear_advance'
+    assert front_ok.phase == 'rear_advance' and not front_ok.done
     assert policy.update(0.9, 0.0, 0.0).phase == 'final_probe'
     final_probe = policy.update(0.9, 0.0, 0.0)
     assert (final_probe.clamp_action, final_probe.module_mask) == (

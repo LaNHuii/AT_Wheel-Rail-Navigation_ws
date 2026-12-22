@@ -15,6 +15,7 @@
 #include "std_msgs/msg/u_int8.hpp"
 #include "wr_interfaces/msg/chassis_state.hpp"
 #include "wr_interfaces/msg/system_health.hpp"
+#include "wr_interfaces/msg/global_localization_status.hpp"
 #include "wr_interfaces/srv/set_motion_source.hpp"
 
 namespace wr_chassis_gateway
@@ -45,6 +46,19 @@ public:
     chassis_subscription_ = create_subscription<wr_interfaces::msg::ChassisState>(
       "chassis_state", 10,
       std::bind(&CmdVelArbiterNode::on_chassis, this, std::placeholders::_1));
+    localization_subscription_ = create_subscription<wr_interfaces::msg::GlobalLocalizationStatus>(
+      "global_localization_status", 1,
+      [this](wr_interfaces::msg::GlobalLocalizationStatus::SharedPtr msg) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        const auto & stamp = msg->header.stamp;
+        const auto age = now().seconds() - (stamp.sec + 1e-9 * stamp.nanosec);
+        localization_ready_ = msg->header.frame_id == "map" && msg->map_loaded && msg->localized &&
+          stamp.sec >= 0 && stamp.nanosec < 1000000000 && age >= 0. && age <= 0.40;
+        localization_at_ = std::chrono::steady_clock::now() -
+          std::chrono::duration_cast<std::chrono::steady_clock::duration>(
+            std::chrono::duration<double>(localization_ready_ ? age : 0.0));
+        if (!localization_ready_ && active_source_ == kFreeNavigation) {drop_navigation();}
+      });
     health_subscription_ = create_subscription<wr_interfaces::msg::SystemHealth>(
       "system_health", 10,
       std::bind(&CmdVelArbiterNode::on_health, this, std::placeholders::_1));
@@ -153,11 +167,31 @@ private:
     return source_allowed_for_mode(source, mode);
   }
 
+  bool navigation_ready() const
+  {
+    return localization_ready_ &&
+      std::chrono::steady_clock::now() - localization_at_ <= std::chrono::milliseconds(400);
+  }
+
+  void drop_navigation()
+  {
+    active_source_ = kNone;
+    sources_.at(kFreeNavigation).received = false;
+    publisher_->publish(geometry_msgs::msg::Twist{});
+  }
+
   void on_set_source(
     const std::shared_ptr<SetSource::Request> request,
     std::shared_ptr<SetSource::Response> response)
   {
     std::lock_guard<std::mutex> lock(mutex_);
+    if (request->requested_source == kFreeNavigation && !navigation_ready()) {
+      if (active_source_ == kFreeNavigation) {drop_navigation();}
+      response->accepted = false;
+      response->active_source = active_source_;
+      response->message = "global localization unavailable or expired";
+      return;
+    }
     if (request->requested_source > kManual) {
       response->accepted = false;
       response->active_source = active_source_;
@@ -190,6 +224,7 @@ private:
       return;
     }
     // 任何速度源交接都先插入一帧零速度，避免上一个控制器的指令泄漏。
+    for (auto & source : sources_) {source.received = false;}
     active_source_ = request->requested_source;
     publisher_->publish(geometry_msgs::msg::Twist{});
     response->accepted = true;
@@ -222,6 +257,12 @@ private:
         chassis_safe = chassis_safe && health_fresh && system_health_ready_;
       }
     }
+    if (active_source_ == kFreeNavigation &&
+      (!navigation_ready() || !chassis_safe ||
+      !source_allowed_for_mode(active_source_, chassis_.active_mode)))
+    {
+      drop_navigation();
+    }
     geometry_msgs::msg::Twist output;
     if (active_source_ != kNone && chassis_safe &&
       source_allowed_for_mode(active_source_, chassis_.active_mode))
@@ -242,6 +283,9 @@ private:
   double source_timeout_{0.20};
   double chassis_timeout_{0.25};
   double system_health_timeout_{0.40};
+  bool localization_ready_{false};
+  std::chrono::steady_clock::time_point localization_at_{};
+  rclcpp::Subscription<wr_interfaces::msg::GlobalLocalizationStatus>::SharedPtr localization_subscription_;
   bool require_system_health_{false};
   bool system_health_ready_{false};
   bool system_health_received_{false};

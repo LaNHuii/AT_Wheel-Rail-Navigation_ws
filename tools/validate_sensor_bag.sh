@@ -8,12 +8,16 @@ if [[ $# -lt 1 ]]; then
   exit 2
 fi
 artifact_root="${WR_SENSOR_TOOLS_ARTIFACT_ROOT:-/tmp/wr_sensor_tools}"
+set +u
 source /opt/ros/humble/setup.bash
+set -u
 if [[ ! -f "${artifact_root}/install/setup.bash" ]]; then
   printf '传感器工具尚未构建，请先运行 tools/build_sensor_tools.sh。\n' >&2
   exit 2
 fi
+set +u
 source "${artifact_root}/install/setup.bash"
+set -u
 command=(ros2 run rosbag_sensor_trimmer rosbag_sensor_trimmer_cli --input "$1" --verify-only)
 if [[ $# -ge 2 ]]; then
   command+=(--report "$2")

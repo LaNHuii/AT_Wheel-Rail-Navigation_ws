@@ -10,7 +10,9 @@ if [[ ! -f "${source_dir}/package.xml" ]]; then
   printf '未找到rosbag_sensor_trimmer，请先运行 tools/import_optional_tools.sh。\n' >&2
   exit 2
 fi
+set +u
 source /opt/ros/humble/setup.bash
+set -u
 if ! ros2 pkg prefix livox_ros_driver2 >/dev/null 2>&1; then
   printf '缺少 livox_ros_driver2；请先按MID-360S驱动说明安装或构建，再编译此可选工具。\n' >&2
   exit 3

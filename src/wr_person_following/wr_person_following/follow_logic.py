@@ -77,6 +77,7 @@ class FollowInputs:
     lateral_offset: float = 0.0
     nearest_body_distance: float = 0.0
     longitudinal_distance: float = 0.0
+    observation_ns: int = 0
     original_target: bool = True
 
 
@@ -98,6 +99,9 @@ class PersonFollowLogic:
         self.config = config or FollowConfig()
         self.active = False
         self.bound_binding_id = 0
+        self.session = None
+        self.reacquiring = False
+        self.confirmations = []
         self.lost_since = None
         self.search_started_at = None
         self.loss_observed = False
@@ -107,6 +111,9 @@ class PersonFollowLogic:
             self.config = config
         self.active = True
         self.bound_binding_id = 0
+        self.session = None
+        self.reacquiring = False
+        self.confirmations = []
         self.lost_since = None
         self.search_started_at = None
         self.loss_observed = False
@@ -126,6 +133,10 @@ class PersonFollowLogic:
             return False
         if self.config.requested_session_id and (
                 data.target_session_id != self.config.requested_session_id):
+            return False
+        if self.session is not None and self.session != data.target_session_id:
+            return False
+        if not self.config.allow_target_rebind and not data.original_target:
             return False
         if data.binding_id == 0:
             return False
@@ -186,16 +197,37 @@ class PersonFollowLogic:
         # 安全优先级高于跟随：底盘、感知或障碍物条件不满足时只输出停车状态。
         if not self.active:
             return FollowOutput(IDLE, reason='follow action inactive')
+        if self.bound_binding_id and not self._target_is_acceptable(data):
+            self.reacquiring = True
+            self.confirmations.clear()
         if not data.chassis_ok:
             return FollowOutput(HARDWARE_HOLD, reason='chassis state stale or unsafe')
         if not data.safety_fresh or data.target_state == TARGET_SENSOR_FAULT:
-            if data.target_state == TARGET_SENSOR_FAULT:
-                self.loss_observed = True
             return FollowOutput(SENSOR_HOLD, reason='perception safety evidence unavailable')
         if data.chassis_mode in (RAIL_ENTRY, RAIL_EXIT):
             return FollowOutput(TRANSITION_HOLD, reason='rail transition owns chassis motion')
 
         if self._target_is_acceptable(data):
+            gap = data.longitudinal_distance if data.chassis_mode == ON_RAIL else data.nearest_body_distance
+            if (data.chassis_mode not in (FREE_SURFACE, ON_RAIL) or gap <= 0
+                    or not all(math.isfinite(v) for v in
+                               (gap, data.position_x, data.lateral_offset, data.suggested_lateral_velocity))
+                    or (data.chassis_mode == FREE_SURFACE and data.position_x <= 0)):
+                self.confirmations.clear()
+                return FollowOutput(SENSOR_HOLD, reason='invalid target or bypass geometry')
+            if self.reacquiring:
+                key = (data.binding_id, data.observation_ns)
+                if self.confirmations and (self.confirmations[-1][0] != key[0]
+                        or key[1] < self.confirmations[-1][1]
+                        or key[1] - self.confirmations[-1][1] > 300000000):
+                    self.confirmations.clear()
+                if key[1] > 0 and (not self.confirmations or self.confirmations[-1] != key):
+                    self.confirmations.append(key)
+                if len(self.confirmations) < 3:
+                    return FollowOutput(WAITING_FOR_TARGET, reason='confirming target after loss')
+                self.reacquiring = False
+                self.confirmations.clear()
+            self.session = data.target_session_id
             self.bound_binding_id = data.binding_id
             self.lost_since = None
             self.search_started_at = None
@@ -211,7 +243,9 @@ class PersonFollowLogic:
             if data.forward_path_blocked:
                 # 第一版只允许自由路面使用雷达给出的有界侧向绕行速度；
                 # 轨内遇障始终停车。绕行速度上限受 max_free_vy 约束。
-                if data.bypass_active and abs(data.suggested_lateral_velocity) > 1.0e-6:
+                if (data.bypass_active and abs(data.suggested_lateral_velocity) > 1.0e-6
+                        and data.activity not in (ACTIVITY_STATIONARY, ACTIVITY_DEPOSITING)
+                        and gap > self.config.desired_gap + self.config.gap_deadband):
                     return FollowOutput(
                         FOLLOWING,
                         vx=min(0.04, self.config.max_free_vx),
@@ -230,7 +264,8 @@ class PersonFollowLogic:
         if data.emergency_stop or data.forward_path_blocked:
             return FollowOutput(OBSTACLE_HOLD, reason='obstacle blocks motion')
 
-        if data.target_state != TARGET_TRACKED:
+        if (data.target_state in (TARGET_NONE, TARGET_TEMPORARILY_LOST, TARGET_IDENTITY_UNCERTAIN)
+                and data.target_session_id == self.session):
             self.loss_observed = True
         if self.lost_since is None:
             self.lost_since = data.now

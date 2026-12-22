@@ -3,7 +3,15 @@
 rail_entry_perception:
   ros__parameters:
     base_frame: base_link
+    # 仅在里程计时间同步与 TF 已验收后启用三帧补偿
+    fuse_sparse: false
+    odom_frame: odom
+    # 仅在已测得入口相对横向偏移时设为 1。多解时拒绝选轨。
+    use_entry_prior: 0
+    expected_lateral: 0.0
+    entry_prior_tolerance: 0.20
     max_points: 80000
+    publish_debug: true
     roi_min_x: 0.15
     roi_max_x: 4.0
     roi_half_width: 1.2

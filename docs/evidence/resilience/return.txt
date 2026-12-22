@@ -1,0 +1,17 @@
+CHECK old_home PASS goals=0 cancels=0 reverse=0 motion=0 arrived=0 failed=1 zero_ms=-1 restarted=0 final_vx=0
+CHECK changed_home PASS goals=1 cancels=1 reverse=0 motion=1 arrived=0 failed=1 zero_ms=64.4186 restarted=0 final_vx=0
+CHECK normal PASS goals=1 cancels=0 reverse=0 motion=1 arrived=1 failed=0 zero_ms=295.056 restarted=0 final_vx=0
+CHECK repeat PASS goals=1 cancels=0 reverse=0 motion=1 arrived=1 failed=0 zero_ms=295.595 restarted=0 final_vx=0
+CHECK rail PASS goals=1 cancels=0 reverse=1 motion=1 arrived=1 failed=0 zero_ms=300.956 restarted=0 final_vx=0
+CHECK rail_failed PASS goals=0 cancels=0 reverse=1 motion=0 arrived=0 failed=1 zero_ms=-1 restarted=0 final_vx=0
+CHECK rail_wait PASS goals=0 cancels=0 reverse=1 motion=0 arrived=0 failed=0 zero_ms=-1 restarted=0 final_vx=0
+CHECK rail_reject PASS goals=0 cancels=0 reverse=1 motion=0 arrived=0 failed=1 zero_ms=-1 restarted=0 final_vx=0
+CHECK reject PASS goals=1 cancels=0 reverse=0 motion=0 arrived=0 failed=1 zero_ms=-1 restarted=0 final_vx=0
+CHECK no_home PASS goals=0 cancels=0 reverse=0 motion=0 arrived=0 failed=1 zero_ms=-1 restarted=0 final_vx=0
+CHECK lost PASS goals=1 cancels=1 reverse=0 motion=1 arrived=0 failed=1 zero_ms=12.1246 restarted=0 final_vx=0
+CHECK stale PASS goals=1 cancels=1 reverse=0 motion=1 arrived=0 failed=1 zero_ms=418.013 restarted=0 final_vx=0
+CHECK delayed PASS goals=1 cancels=1 reverse=0 motion=1 arrived=0 failed=1 zero_ms=10.6025 restarted=0 final_vx=0
+CHECK manual PASS goals=1 cancels=1 reverse=0 motion=1 arrived=0 failed=1 zero_ms=21.5493 restarted=0 final_vx=0
+CHECK fault PASS goals=1 cancels=1 reverse=0 motion=1 arrived=0 failed=1 zero_ms=21.7095 restarted=0 final_vx=0
+CHECK cancel PASS goals=1 cancels=1 reverse=0 motion=1 arrived=0 failed=0 zero_ms=21.7713 restarted=0 final_vx=0
+CHECK chassis_timeout PASS goals=1 cancels=1 reverse=0 motion=1 arrived=0 failed=1 zero_ms=250.869 restarted=0 final_vx=0

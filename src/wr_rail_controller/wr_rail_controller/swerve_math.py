@@ -42,3 +42,9 @@ def calculate_swerve_commands(
         scale = max_wheel_angular_velocity / peak
         wheel_speeds = [value * scale for value in wheel_speeds]
     return angles, wheel_speeds
+
+
+def mixed_axle_speeds(vx, roller_radius, tire_radius, limit):
+    """Front rollers and rear tires at equal tangential speed, FL FR RR RL."""
+    speed=max(-limit*min(roller_radius,tire_radius),min(limit*min(roller_radius,tire_radius),vx))
+    return [speed/roller_radius]*2+[speed/tire_radius]*2

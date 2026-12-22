@@ -61,9 +61,11 @@ class RailMotionVerifier(Node):
                 return True
         return False
 
-    def command_for(self, linear_x, duration):
+    def command_for(self, linear_x, duration, linear_y=0.0, angular_z=0.0):
         command = Twist()
         command.linear.x = linear_x
+        command.linear.y = linear_y
+        command.angular.z = angular_z
         end_time = time.monotonic() + duration
         while time.monotonic() < end_time:
             self.command_publisher.publish(command)
@@ -101,6 +103,13 @@ def main():
         node.command_for(0.0, 2.0)
         stopped_final = node.snapshot()
 
+        # 轨道模式下即使上层误发 vy/wz，轨道控制器也必须
+        # 仅保留纵向 vx。这一步主动注入横移指令，验证不会因此脱轨。
+        lateral_start = node.snapshot()
+        node.command_for(0.0, 2.0, linear_y=0.08)
+        node.command_for(0.0, 1.0)
+        lateral_end = node.snapshot()
+
         travel_x = moving_end['x'] - start['x']
         lateral_error = moving_end['y'] - start['y']
         yaw_error = wrap_angle(moving_end['yaw'] - start['yaw'])
@@ -109,14 +118,23 @@ def main():
             stopped_final['y'] - stopped_first['y'],
         )
         stop_yaw_drift = abs(wrap_angle(stopped_final['yaw'] - stopped_first['yaw']))
+        rejected_lateral_travel = lateral_end['y'] - lateral_start['y']
+        rejected_lateral_x = lateral_end['x'] - lateral_start['x']
+        rejected_lateral_yaw = wrap_angle(
+            lateral_end['yaw'] - lateral_start['yaw'])
 
         print(f'commanded: vx=0.100 m/s for 5.0 s')
         print(f'measured travel: dx={travel_x:.4f} m, dy={lateral_error:.4f} m, '
               f'dyaw={yaw_error:.4f} rad')
         print(f'stop drift over 2 s: xy={stop_drift * 1000.0:.2f} mm, '
               f'yaw={stop_yaw_drift:.4f} rad')
+        print('rail-mode rejected command: vy=0.080 m/s for 2.0 s')
+        print(
+            f'rejected-command motion: dx={rejected_lateral_x:.4f} m, '
+            f'dy={rejected_lateral_travel:.4f} m, '
+            f'dyaw={rejected_lateral_yaw:.4f} rad')
         for name in WHEEL_LINKS:
-            clearance = stopped_final['clearances'][name]
+            clearance = lateral_end['clearances'][name]
             print(f'{name} final tire-bottom clearance: {clearance * 1000.0:.2f} mm')
 
         if travel_x < 0.10:
@@ -129,8 +147,12 @@ def main():
             failures.append('yaw deviation exceeded 0.10 rad during rail travel')
         if stop_drift > 0.020 or stop_yaw_drift > 0.05:
             failures.append('chassis did not remain stopped on the rails')
+        if abs(rejected_lateral_travel) > 0.010:
+            failures.append('rail mode allowed more than 10 mm motion from a lateral command')
+        if abs(rejected_lateral_x) > 0.010 or abs(rejected_lateral_yaw) > 0.02:
+            failures.append('rejected lateral command produced unintended longitudinal/yaw motion')
         touching = [
-            name for name, value in stopped_final['clearances'].items()
+            name for name, value in lateral_end['clearances'].items()
             if value < 0.0002
         ]
         if touching:

@@ -1,10 +1,13 @@
 # 仿真专用轨道控制参数，部分行程为缩短测试时间而设置。
 # 本文件数值不得直接作为实车标定结果。
+#
+# 夹轨探测从0°向内八方向扫描，最大45°。几何接触产生转矩跳变后
+# 立即停住当前轮，必须连续保持3 s才确认。失败时释放并重新雷达对轨。
 rail_controller:
   ros__parameters:
     use_sim_time: true
     initial_mode: 1
-    roller_radius: 0.075
+    roller_radius: 0.040
     tire_radius: 0.0935
     module_x: [0.355, 0.355, -0.355, -0.355]
     module_y: [0.335, -0.335, -0.335, 0.335]
@@ -12,20 +15,31 @@ rail_controller:
     max_wheel_angular_velocity: 8.0
     auto_start_probe: true
     initial_probe_mask: 15
-    clamp_max_angle: 0.174532925
-    clamp_angular_speed: 0.087266463
+    clamp_max_angle: 0.785398163
+    clamp_angular_speed: 0.174532925
     clamp_directions: [-1.0, 1.0, 1.0, -1.0]
     minimum_probe_angle: 0.008726646
     contact_effort_threshold: 1.0
+    contact_effort_jump_threshold: 0.2
+    contact_hold_duration: 3.0
     contact_velocity_threshold: 0.03
     contact_confirm_samples: 5
     hard_effort_limit: 3.0
     overtorque_confirm_samples: 2
-    clamp_timeout: 5.0
+    clamp_timeout: 12.0
     limit_settle_time: 0.3
     command_timeout: 0.25
     feedback_timeout: 0.20
     use_chassis_module_feedback: false
     publish_rate: 50.0
     simulate_contact: true
-    simulated_contact_angles: [0.034906585, 0.034906585, 0.034906585, 0.034906585]
+    # 仿真夹轨反力由 simulated_rail_constraint 提供，确认接触后
+    # 回正承轨辊，以便沿轨道纵向滚动。
+    straighten_after_simulated_contact: true
+    # 6 deg 模拟接触角：明显可见，且仍在 10 deg 探测限位内。
+    simulated_contact_angles: [0.104719755, 0.104719755, 0.104719755, 0.104719755]
+    # 3 s已由真实确认判据实现，不再叠加额外展示停留。
+    simulation_stage_dwell: 0.0
+    # 故障演示：把某个模块下标填进来（FL=0,FR=1,RR=2,RL=3），
+    # 该模块将永不报告接触，用于验证夹轨超时退出。-1 表示无故障。
+    simulated_uncontactable_modules: [-1]

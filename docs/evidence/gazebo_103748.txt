@@ -1,0 +1,39 @@
+greenhouse_bench.csv
+seq=101 mask=3 t=2.26..6.6 state=3
+  FL angle_peak=5.70° torque_peak=7.07 Nm contact=True hold_max=3.16 s final_angle=-4.962° final_hold=3.16 s
+  FR angle_peak=9.35° torque_peak=5.73 Nm contact=True hold_max=3.00 s final_angle=9.34° final_hold=3.0 s
+  RR angle_peak=0.31° torque_peak=1.24 Nm contact=False hold_max=0.00 s final_angle=-0.214° final_hold=0.0 s
+  RL angle_peak=0.17° torque_peak=1.05 Nm contact=False hold_max=0.00 s final_angle=-0.048° final_hold=0.0 s
+  body excursion (mm): x=7.06 y=1.34 z=0.02
+seq=102 mask=3 t=6.62..7.8 state=0
+  FL angle_peak=4.96° torque_peak=5.06 Nm contact=True hold_max=3.16 s final_angle=-0.026° final_hold=0.0 s
+  FR angle_peak=9.34° torque_peak=2.35 Nm contact=True hold_max=3.00 s final_angle=-0.019° final_hold=0.0 s
+  RR angle_peak=0.26° torque_peak=0.60 Nm contact=False hold_max=0.00 s final_angle=-0.228° final_hold=0.0 s
+  RL angle_peak=0.20° torque_peak=0.67 Nm contact=False hold_max=0.00 s final_angle=-0.204° final_hold=0.0 s
+  body excursion (mm): x=1.71 y=1.08 z=0.00
+seq=103 mask=15 t=7.82..14.8 state=3
+  FL angle_peak=5.80° torque_peak=6.97 Nm contact=True hold_max=6.10 s final_angle=-5.585° final_hold=6.1 s
+  FR angle_peak=7.41° torque_peak=5.84 Nm contact=True hold_max=5.84 s final_angle=7.136° final_hold=5.84 s
+  RR angle_peak=17.16° torque_peak=3.34 Nm contact=True hold_max=3.00 s final_angle=17.091° final_hold=3.0 s
+  RL angle_peak=4.85° torque_peak=11.90 Nm contact=True hold_max=5.68 s final_angle=-2.456° final_hold=5.68 s
+  body excursion (mm): x=30.35 y=3.27 z=0.09
+seq=104 mask=15 t=14.82..16.74 state=0
+  FL angle_peak=5.59° torque_peak=1.23 Nm contact=True hold_max=6.10 s final_angle=0.013° final_hold=0.0 s
+  FR angle_peak=7.15° torque_peak=0.91 Nm contact=True hold_max=5.84 s final_angle=-0.07° final_hold=0.0 s
+  RR angle_peak=17.12° torque_peak=2.12 Nm contact=True hold_max=3.00 s final_angle=0.046° final_hold=0.0 s
+  RL angle_peak=2.49° torque_peak=7.00 Nm contact=True hold_max=5.68 s final_angle=-0.063° final_hold=0.0 s
+  body excursion (mm): x=3.53 y=1.90 z=0.08
+front_left front_left_wheel_link_fixed_joint_lump__rail_flange_collision_collision_2 R1_left_rail 1 n=1042 contact_z_mm=52.8..53.5
+front_left front_left_wheel_link_fixed_joint_lump__rail_roller_collision_collision_1 R1_left_rail 0 n=1634 contact_z_mm=75.0..75.0
+front_right front_right_wheel_link_fixed_joint_lump__rail_flange_collision_collision_2 R1_right_rail 1 n=1018 contact_z_mm=53.7..55.4
+front_right front_right_wheel_link_fixed_joint_lump__rail_roller_collision_collision_1 R1_right_rail 0 n=1661 contact_z_mm=75.0..75.0
+rear_left rear_left_wheel_link_fixed_joint_lump__rail_flange_collision_collision_2 R1_left_rail 1 n=765 contact_z_mm=50.2..53.0
+rear_left rear_left_wheel_link_fixed_joint_lump__rail_roller_collision_collision_1 R1_left_rail 0 n=1261 contact_z_mm=75.0..75.0
+rear_right rear_right_wheel_link_fixed_joint_lump__rail_flange_collision_collision_2 R1_right_rail 1 n=626 contact_z_mm=54.5..58.2
+rear_right rear_right_wheel_link_fixed_joint_lump__rail_roller_collision_collision_1 R1_right_rail 0 n=1310 contact_z_mm=75.0..75.0
+gazebo_103748.csv
+101 t=6.54 hold_s FL=3.16 FR=3.0
+102 t=7.74 zero_deg FL=0.008 FR=0.014
+103 t=14.74 hold_s FL=6.1 FR=5.84 RR=3.0 RL=5.68
+104 t=16.72 zero_deg FL=0.021 FR=-0.061 RR=0.058 RL=-0.057
+STATIC FEEDBACK PASS

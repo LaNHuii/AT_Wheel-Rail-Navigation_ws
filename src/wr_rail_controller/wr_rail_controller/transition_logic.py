@@ -163,7 +163,7 @@ class FixedFrontStagedEntryPolicy:
 
         if self.phase == 'front_probe':
             if self._confirmed(clamp_state, feedback_mask, contacts, FRONT_PAIR_MASK):
-                self._change_phase('front_release')
+                self._change_phase('rear_advance')
                 return StagedTransitionCommand(0.0, 0.0, 0.0, self.phase)
             action = CLAMP_NONE if self._command_sent else CLAMP_START_PROBE
             self._command_sent = True
@@ -183,7 +183,9 @@ class FixedFrontStagedEntryPolicy:
             if longitudinal >= self.final_stop_longitudinal:
                 self._change_phase('final_probe')
                 return StagedTransitionCommand(0.0, 0.0, 0.0, self.phase)
-            return StagedTransitionCommand(0.150, 0.0, 0.0, self.phase)
+            return StagedTransitionCommand(
+                0.150, 0.0,
+                clamp(-1.5 * heading_error, -0.05, 0.05), self.phase)
 
         if self.phase == 'final_probe':
             if self._confirmed(clamp_state, feedback_mask, contacts, ALL_MODULES_MASK):

@@ -1,0 +1,91 @@
+Approximate flat-road model, synthetic lidar, no Gazebo server, rail contact or hardware.
+Gazebo ODE library: False direct velocity: False
+start 0.11759 -0.07699
+  0.00 lateral_mm=+117.59 yaw_mrad=-76.99 vy=+0.0000 wz=+0.0000 confirming alignment residual
+  0.20 lateral_mm=+117.59 yaw_mrad=-76.99 vy=+0.0480 wz=-0.0315 encoder correction
+  2.70 lateral_mm=+57.93 yaw_mrad=-3.80 vy=+0.0000 wz=+0.0000 settling steering before new scan
+  3.70 lateral_mm=+35.58 yaw_mrad=-24.80 vy=+0.0480 wz=-0.0330 encoder correction
+  5.20 lateral_mm=+22.43 yaw_mrad=+17.74 vy=+0.0000 wz=+0.0000 settling steering before new scan
+  7.00 lateral_mm=+0.51 yaw_mrad=-2.56 vy=+0.0000 wz=+0.0000 
+FORWARD 7.00s corrections=2 peak_abs_x_mm=6.40
+Peak abs residual during pure lateral command (mm, mrad) 0.00 0.00
+APPROACH 13.55s forward_m=0.390 worst_axle_mm=1.41
+start -0.11759 0.07699
+  0.00 lateral_mm=-117.59 yaw_mrad=+76.99 vy=+0.0000 wz=+0.0000 confirming alignment residual
+  0.20 lateral_mm=-117.59 yaw_mrad=+76.99 vy=-0.0480 wz=+0.0314 encoder correction
+  2.70 lateral_mm=-14.89 yaw_mrad=+42.79 vy=+0.0000 wz=+0.0000 settling steering before new scan
+  3.70 lateral_mm=-35.78 yaw_mrad=+22.12 vy=-0.0480 wz=+0.0296 encoder correction
+  5.20 lateral_mm=+19.82 yaw_mrad=+22.79 vy=+0.0000 wz=+0.0000 settling steering before new scan
+  7.30 lateral_mm=-1.21 yaw_mrad=+1.58 vy=+0.0000 wz=+0.0000 
+FORWARD 7.30s corrections=2 peak_abs_x_mm=4.13
+Peak abs residual during pure lateral command (mm, mrad) 0.00 0.00
+APPROACH 13.85s forward_m=0.387 worst_axle_mm=1.77
+start -0.008 0.026
+  0.00 lateral_mm=-8.00 yaw_mrad=+26.00 vy=+0.0000 wz=+0.0000 confirming alignment residual
+  0.20 lateral_mm=-8.00 yaw_mrad=+26.00 vy=+0.0000 wz=+0.0528 encoder correction
+  1.15 lateral_mm=-7.96 yaw_mrad=-0.38 vy=+0.0000 wz=+0.0000 settling steering before new scan
+  1.90 lateral_mm=-8.02 yaw_mrad=-0.64 vy=-0.0240 wz=+0.0000 encoder correction
+  3.10 lateral_mm=-0.74 yaw_mrad=+33.11 vy=+0.0000 wz=+0.0000 settling steering before new scan
+  5.00 lateral_mm=-0.80 yaw_mrad=-0.33 vy=+0.0000 wz=+0.0000 
+FORWARD 5.00s corrections=2 peak_abs_x_mm=1.79
+Peak abs residual during pure lateral command (mm, mrad) 8.02 33.11
+APPROACH 11.50s forward_m=0.391 worst_axle_mm=1.73
+start 0.01 0.0
+  0.00 lateral_mm=+10.00 yaw_mrad=+0.00 vy=+0.0000 wz=+0.0000 confirming alignment residual
+  0.20 lateral_mm=+10.00 yaw_mrad=-0.00 vy=+0.0240 wz=+0.0000 encoder correction
+  1.50 lateral_mm=+0.53 yaw_mrad=+34.99 vy=+0.0000 wz=+0.0000 settling steering before new scan
+  3.40 lateral_mm=+0.29 yaw_mrad=+0.11 vy=+0.0000 wz=+0.0000 
+FORWARD 3.40s corrections=1 peak_abs_x_mm=1.83
+Peak abs residual during pure lateral command (mm, mrad) 10.10 34.99
+APPROACH 9.95s forward_m=0.391 worst_axle_mm=1.33
+start 0.0 0.0
+  0.00 lateral_mm=+0.00 yaw_mrad=+0.00 vy=+0.0000 wz=+0.0000 waiting for both axles and forward rail direction
+  1.00 lateral_mm=+0.00 yaw_mrad=-0.00 vy=+0.0000 wz=+0.0000 
+FORWARD 1.00s corrections=0 peak_abs_x_mm=0.00
+Peak abs residual during pure lateral command (mm, mrad) 0.00 0.00
+APPROACH 7.55s forward_m=0.393 worst_axle_mm=0.85
+start 0.11607 -0.07367
+  0.00 lateral_mm=+116.07 yaw_mrad=-73.67 vy=+0.0000 wz=+0.0000 confirming alignment residual
+  0.20 lateral_mm=+116.07 yaw_mrad=-73.67 vy=+0.0480 wz=-0.0305 encoder correction
+  2.70 lateral_mm=+56.48 yaw_mrad=-1.89 vy=+0.0000 wz=+0.0000 settling steering before new scan
+  3.70 lateral_mm=+34.01 yaw_mrad=-23.25 vy=+0.0480 wz=-0.0323 encoder correction
+  5.20 lateral_mm=+20.92 yaw_mrad=+18.99 vy=+0.0000 wz=+0.0000 settling steering before new scan
+  7.30 lateral_mm=-1.12 yaw_mrad=-1.59 vy=+0.0000 wz=+0.0000 
+FORWARD 7.30s corrections=2 peak_abs_x_mm=6.25
+  12.70 lateral_mm=-1.76 yaw_mrad=+0.88 vy=+0.0000 wz=+0.0000 confirming alignment residual
+  12.90 lateral_mm=-1.77 yaw_mrad=+0.97 vy=-0.0070 wz=+0.0000 encoder correction
+  14.15 lateral_mm=+0.51 yaw_mrad=+39.69 vy=+0.0000 wz=+0.0000 settling steering before new scan
+  15.60 lateral_mm=+0.12 yaw_mrad=+0.82 vy=+0.0000 wz=+0.0000 
+Peak abs residual during pure lateral command (mm, mrad) 1.79 39.69
+APPROACH 16.75s forward_m=0.391 worst_axle_mm=2.06
+start -0.003 0.009
+  0.00 lateral_mm=-3.00 yaw_mrad=+9.00 vy=+0.0000 wz=+0.0000 confirming alignment residual
+  0.20 lateral_mm=-3.00 yaw_mrad=+9.00 vy=+0.0000 wz=+0.0292 encoder correction
+  0.95 lateral_mm=-2.96 yaw_mrad=+0.03 vy=+0.0000 wz=+0.0000 settling steering before new scan
+  1.70 lateral_mm=-3.31 yaw_mrad=+0.24 vy=-0.0105 wz=+0.0000 encoder correction
+  2.90 lateral_mm=+0.00 yaw_mrad=+34.89 vy=+0.0000 wz=+0.0000 settling steering before new scan
+  4.80 lateral_mm=-0.24 yaw_mrad=+0.68 vy=+0.0000 wz=+0.0000 
+FORWARD 4.80s corrections=2 peak_abs_x_mm=1.48
+Peak abs residual during pure lateral command (mm, mrad) 3.31 34.89
+APPROACH 11.30s forward_m=0.391 worst_axle_mm=0.83
+start 0.11438 -0.05472
+  0.00 lateral_mm=+114.38 yaw_mrad=-54.72 vy=+0.0000 wz=+0.0000 confirming alignment residual
+  0.20 lateral_mm=+114.38 yaw_mrad=-54.72 vy=+0.0480 wz=-0.0229 encoder correction
+  2.70 lateral_mm=+56.19 yaw_mrad=+5.81 vy=+0.0000 wz=+0.0000 settling steering before new scan
+  3.70 lateral_mm=+32.84 yaw_mrad=-18.27 vy=+0.0480 wz=-0.0265 encoder correction
+  5.15 lateral_mm=+23.52 yaw_mrad=+19.46 vy=+0.0000 wz=+0.0000 settling steering before new scan
+  7.00 lateral_mm=+0.21 yaw_mrad=-2.98 vy=+0.0000 wz=+0.0000 
+FORWARD 7.00s corrections=2 peak_abs_x_mm=4.65
+Peak abs residual during pure lateral command (mm, mrad) 0.00 0.00
+APPROACH 13.55s forward_m=0.391 worst_axle_mm=1.42
+start -0.00532 0.0094
+  0.00 lateral_mm=-5.32 yaw_mrad=+9.40 vy=+0.0000 wz=+0.0000 confirming alignment residual
+  0.20 lateral_mm=-5.32 yaw_mrad=+9.40 vy=+0.0000 wz=+0.0306 encoder correction
+  0.95 lateral_mm=-5.28 yaw_mrad=+0.03 vy=+0.0000 wz=+0.0000 settling steering before new scan
+  1.70 lateral_mm=-5.64 yaw_mrad=+0.20 vy=-0.0181 wz=+0.0000 encoder correction
+  2.90 lateral_mm=-0.05 yaw_mrad=+34.84 vy=+0.0000 wz=+0.0000 settling steering before new scan
+  4.80 lateral_mm=-0.27 yaw_mrad=+0.51 vy=+0.0000 wz=+0.0000 
+FORWARD 4.80s corrections=2 peak_abs_x_mm=1.93
+Peak abs residual during pure lateral command (mm, mrad) 5.64 34.84
+APPROACH 11.30s forward_m=0.392 worst_axle_mm=0.80
+Reached final straight approach: 9 / 9

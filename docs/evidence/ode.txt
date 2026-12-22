@@ -1,0 +1,4 @@
+offset 0.046 mask 0x3 time 12.0 state 4 deg [-22.88, 45.0, -0.0, -0.0] hold [9.46, 0.0, 0.0, 0.0] clamp ended without requested contacts: front_right
+offset 0.046 mask 0xf time 12.0 state 4 deg [-22.88, 45.0, 45.0, -22.89] hold [9.46, 0.0, 0.0, 9.46] clamp ended without requested contacts: front_right,rear_right
+offset 0.028 mask 0x3 time 5.28 state 3 deg [-5.54, 20.34, -0.0, -0.0] hold [4.48, 3.0, 0.0, 0.0] 
+offset 0.028 mask 0xf time 5.28 state 3 deg [-5.54, 20.34, 18.53, -5.54] hold [4.48, 3.0, 3.18, 4.48] 

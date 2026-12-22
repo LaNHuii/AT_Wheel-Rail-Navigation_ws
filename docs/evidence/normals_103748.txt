@@ -1,0 +1,8 @@
+seq 101 t 2.26 6.6
+FL samples 389 median |ny| 0.9927 max internal sample gap ms 20.0
+FR samples 372 median |ny| 0.9780 max internal sample gap ms 10.0
+seq 103 t 7.82 14.8
+FL samples 647 median |ny| 0.9913 max internal sample gap ms 20.0
+FR samples 640 median |ny| 0.9848 max internal sample gap ms 10.0
+RR samples 623 median |ny| 0.9453 max internal sample gap ms 20.0
+RL samples 680 median |ny| 0.9974 max internal sample gap ms 10.0

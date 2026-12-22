@@ -5,6 +5,7 @@ import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import Command, LaunchConfiguration
 from launch_ros.actions import Node
@@ -18,6 +19,10 @@ def _share(package, *parts):
 def generate_launch_description():
     lidar_topic = LaunchConfiguration('lidar_topic')
     require_vision = LaunchConfiguration('require_vision')
+    enable_global_return = LaunchConfiguration('enable_global_return')
+    map_file = LaunchConfiguration('map')
+    use_amcl = LaunchConfiguration('use_amcl')
+    global_pose_topic = LaunchConfiguration('global_pose_topic')
     model = _share('wr_description', 'urdf', 'wr_chassis.urdf.xacro')
     robot_description = ParameterValue(Command(['xacro ', model]), value_type=str)
 
@@ -27,6 +32,16 @@ def generate_launch_description():
     localization_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             _share('wr_localization', 'launch', 'localization.launch.py')))
+    return_navigation_launch = IncludeLaunchDescription(
+        PythonLaunchDescriptionSource(
+            _share('wr_global_navigation', 'launch', 'return_navigation.launch.py')),
+        condition=IfCondition(enable_global_return),
+        launch_arguments={
+            'map': map_file,
+            'lidar_topic': lidar_topic,
+            'use_amcl': use_amcl,
+            'global_pose_topic': global_pose_topic,
+        }.items())
 
     return LaunchDescription([
         DeclareLaunchArgument(
@@ -35,11 +50,24 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'require_vision', default_value='true',
             description='完整人物跟随时为true；仅雷达联调时可设为false。'),
+        DeclareLaunchArgument(
+            'enable_global_return', default_value='false',
+            description='加载预建地图与Nav2固定起点返航。'),
+        DeclareLaunchArgument(
+            'map', default_value='',
+            description='enable_global_return为true时必须给出预建二维地图yaml。'),
+        DeclareLaunchArgument(
+            'use_amcl', default_value='true',
+            description='二维AMCL基线；接入3D LIO后设为false。'),
+        DeclareLaunchArgument(
+            'global_pose_topic', default_value='/amcl_pose',
+            description='全局定位后端的PoseWithCovarianceStamped话题。'),
         Node(
             package='robot_state_publisher', executable='robot_state_publisher',
             parameters=[{'robot_description': robot_description}], output='screen'),
         chassis_launch,
         localization_launch,
+        return_navigation_launch,
         Node(
             package='wr_lidar_safety', executable='lidar_safety_node',
             parameters=[_share('wr_lidar_safety', 'config', 'lidar_safety.yaml')],

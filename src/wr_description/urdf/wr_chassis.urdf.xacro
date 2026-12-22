@@ -10,7 +10,8 @@
 
   <xacro:property name="steering_limit" value="2.88"/>
   <xacro:property name="tire_radius" value="0.0935"/>
-  <xacro:property name="rail_roller_radius" value="0.075"/>
+  <!-- 内侧白色承轨圆柱的外半径，由轮组 STL 尺寸提取。 -->
+  <xacro:property name="rail_roller_radius" value="0.040"/>
 
   <material name="chassis_grey"><color rgba="0.55 0.58 0.60 1.0"/></material>
   <material name="tire_black"><color rgba="0.05 0.05 0.05 1.0"/></material>
@@ -113,7 +114,7 @@
     prefix="front_left" steering_mesh="Link_1.stl" wheel_mesh="Link_5.stl"
     steering_xyz="0.35500122 0.33499869 0.002" steering_rpy="0 0 -0.00000367"
     drive_xyz="0.02232944 -0.08710001 -0.16140002" drive_rpy="0 -1.57079633 1.57079633"
-    tire_center_z="-0.0870" tire_width="0.015" roller_center_z="-0.0585" roller_width="0.006"
+    tire_center_z="-0.0870" tire_width="0.015" roller_center_z="-0.0275" roller_width="0.055"
     steering_mass="0.71379061" steering_com="0.01759859 0.03101362 -0.07033028"
     steering_ixx="0.00218804" steering_ixy="-0.00007379" steering_ixz="0.00031499"
     steering_iyy="0.00360747" steering_iyz="0.00039126" steering_izz="0.00260771"
@@ -124,7 +125,7 @@
     prefix="front_right" steering_mesh="Link_2.stl" wheel_mesh="Link_6.stl"
     steering_xyz="0.35499878 -0.33500131 0.002" steering_rpy="0 0 -0.00000367"
     drive_xyz="-0.02232944 0.03210001 -0.16140002" drive_rpy="0 1.57079633 1.57079633"
-    tire_center_z="-0.0320" tire_width="0.015" roller_center_z="-0.0030" roller_width="0.007"
+    tire_center_z="-0.0320" tire_width="0.015" roller_center_z="0.0275" roller_width="0.055"
     steering_mass="0.71209367" steering_com="-0.01784965 -0.03097885 -0.07149148"
     steering_ixx="0.00216789" steering_ixy="-0.00007017" steering_ixz="-0.00030217"
     steering_iyy="0.00358017" steering_iyz="-0.00037835" steering_izz="0.00259920"
@@ -135,7 +136,7 @@
     prefix="rear_left" steering_mesh="Link_3.stl" wheel_mesh="Link_7.stl"
     steering_xyz="-0.35499878 0.33500131 0.002" steering_rpy="0 0 -0.00000367"
     drive_xyz="0.02232944 -0.08710001 -0.16140002" drive_rpy="0 -1.57079633 1.57079633"
-    tire_center_z="-0.0870" tire_width="0.015" roller_center_z="-0.0580" roller_width="0.007"
+    tire_center_z="-0.0870" tire_width="0.015" roller_center_z="-0.0275" roller_width="0.055"
     steering_mass="0.71366934" steering_com="0.01790297 0.03100688 -0.07146857"
     steering_ixx="0.00217108" steering_ixy="-0.00007036" steering_ixz="0.00030279"
     steering_iyy="0.00358421" steering_iyz="0.00037733" steering_izz="0.00260104"
@@ -146,7 +147,7 @@
     prefix="rear_right" steering_mesh="Link_4.stl" wheel_mesh="Link_8.stl"
     steering_xyz="-0.35500122 -0.33499869 0.0056183" steering_rpy="0 0 -0.00000367"
     drive_xyz="-0.02232944 -0.02960001 -0.16501833" drive_rpy="0 -1.57079633 1.57079633"
-    tire_center_z="-0.0300" tire_width="0.015" roller_center_z="-0.0585" roller_width="0.006"
+    tire_center_z="-0.0300" tire_width="0.015" roller_center_z="-0.0870" roller_width="0.055"
     steering_mass="0.67887037" steering_com="-0.01780166 -0.03091473 -0.06922127"
     steering_ixx="0.00186396" steering_ixy="-0.00006953" steering_ixz="-0.00030342"
     steering_iyy="0.00324021" steering_iyz="-0.00037285" steering_izz="0.00255369"

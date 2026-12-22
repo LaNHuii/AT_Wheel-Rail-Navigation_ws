@@ -1,0 +1,3 @@
+gazebo_004819.csv seq=101 recorded_last=4 replay_common_max_s=0.000 replay_first_s=None
+gazebo_005151.csv seq=101 recorded_last=4 replay_common_max_s=4.820 replay_first_s=11.64
+gazebo_102735.csv seq=101 recorded_last=1 replay_common_max_s=4.960 replay_first_s=8.74

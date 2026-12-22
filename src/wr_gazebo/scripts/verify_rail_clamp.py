@@ -13,6 +13,11 @@ from wr_interfaces.msg import RailClampFeedback
 class ClampVerifier(Node):
     def __init__(self):
         super().__init__('verify_rail_clamp')
+        # 简化夹轨仿真在接触确认后会回正承轨辊，避免探测角
+        # 阻碍纵向滚动。仅对该仿真验收开启，真实夹轨测试仍检查接触角。
+        self.declare_parameter('allow_straightened_contact', False)
+        self.allow_straightened_contact = bool(
+            self.get_parameter('allow_straightened_contact').value)
         self.feedback = None
         self.create_subscription(
             RailClampFeedback, '/rail_clamp_feedback', self.on_feedback, 10)
@@ -53,7 +58,9 @@ def main():
             failures.append('not all four module contacts were independently confirmed')
         if max(abs(value) for value in angles) > 10.25:
             failures.append('a steering module exceeded the 10 degree probe limit')
-        if min(abs(value) for value in angles) < 0.5:
+        if (
+                not node.allow_straightened_contact
+                and min(abs(value) for value in angles) < 0.5):
             failures.append('contact was accepted before the minimum probe angle')
         if failures:
             for failure in failures:

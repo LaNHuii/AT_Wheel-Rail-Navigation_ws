@@ -1,0 +1,17 @@
+group,policy,comparable,detected,supported,blocked,one,three,five
+static,fixed1,96,32,31,2,96,0,0
+static,fixed3,96,95,95,4,0,96,0
+static,fixed5,96,94,94,2,0,0,96
+static,adaptive,96,94,94,4,1,95,0
+E07,fixed1,278,129,126,1,278,0,0
+E07,fixed3,278,247,242,18,0,278,0
+E07,fixed5,278,241,231,34,0,0,278
+E07,adaptive,278,247,242,18,0,278,0
+E08,fixed1,559,285,278,8,559,0,0
+E08,fixed3,559,403,356,125,0,559,0
+E08,fixed5,559,420,372,153,0,0,559
+E08,adaptive,559,412,359,136,36,476,47
+E10,fixed1,290,0,0,0,290,0,0
+E10,fixed3,290,1,1,1,0,290,0
+E10,fixed5,290,10,9,3,0,0,290
+E10,adaptive,290,1,1,1,83,207,0

@@ -9,6 +9,7 @@
 import math
 
 import rclpy
+from gazebo_msgs.msg import ModelStates
 from geometry_msgs.msg import Twist
 from rclpy.node import Node
 from sensor_msgs.msg import Imu
@@ -21,16 +22,21 @@ class SimChassisBackend(Node):
         super().__init__('sim_chassis_backend')
         self.declare_parameter('publish_rate', 50.0)
         self.declare_parameter('boot_id', 1)
+        self.declare_parameter('model_name', 'wheel_rail_chassis')
         self.mode = ChassisState.MODE_FREE_SURFACE
         self.source = ChassisState.SOURCE_AUTONOMOUS
         self.command = Twist()
         self.last_command_sequence = 0
         self.manual_override = False
         self.yaw = 0.0
+        self.actual_twist = Twist()
+        self.actual_orientation = None
         self.last_update = self.get_clock().now()
         self.state_publisher = self.create_publisher(ChassisState, 'chassis_state', 20)
         self.imu_publisher = self.create_publisher(Imu, 'imu/data_raw', 20)
         self.create_subscription(Twist, 'cmd_vel_chassis', self.on_velocity, 20)
+        self.create_subscription(
+            ModelStates, '/gazebo/model_states', self.on_model_states, 20)
         self.create_subscription(
             ChassisControlCommand, 'chassis_control_command', self.on_control, 20)
         self.create_subscription(Bool, 'sim/manual_override', self.on_manual_override, 10)
@@ -42,6 +48,20 @@ class SimChassisBackend(Node):
             self.command = message
         else:
             self.command = Twist()
+
+    def on_model_states(self, message):
+        """使用 Gazebo 车体真实运动作为底盘测量反馈。
+
+        若车轮空转或被轨道卡住，上位机不能再把指令速度
+        当作已完成的真实位移。
+        """
+        model_name = str(self.get_parameter('model_name').value)
+        try:
+            index = message.name.index(model_name)
+        except ValueError:
+            return
+        self.actual_twist = message.twist[index]
+        self.actual_orientation = message.pose[index].orientation
 
     def on_control(self, message):
         self.last_command_sequence = int(message.sequence_id)
@@ -79,14 +99,17 @@ class SimChassisBackend(Node):
         state.remote_online = self.manual_override
         state.command_timed_out = False
         state.motor_power_ready = True
-        state.measured_twist = self.command
+        state.measured_twist = self.actual_twist
         self.state_publisher.publish(state)
         imu = Imu()
         imu.header = state.header
         imu.header.frame_id = 'imu_link'
-        imu.orientation.z = math.sin(0.5 * self.yaw)
-        imu.orientation.w = math.cos(0.5 * self.yaw)
-        imu.angular_velocity.z = self.command.angular.z
+        if self.actual_orientation is None:
+            imu.orientation.z = math.sin(0.5 * self.yaw)
+            imu.orientation.w = math.cos(0.5 * self.yaw)
+        else:
+            imu.orientation = self.actual_orientation
+        imu.angular_velocity.z = self.actual_twist.angular.z
         imu.orientation_covariance[0] = 0.01
         imu.orientation_covariance[4] = 0.01
         imu.orientation_covariance[8] = 0.02

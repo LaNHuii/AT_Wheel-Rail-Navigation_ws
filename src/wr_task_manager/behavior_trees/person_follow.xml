@@ -1,5 +1,6 @@
 <!--
-  顶层人物跟随行为树。过渡请求优先于普通跟随，两条分支都必须持续满足自动控制授权。
+  顶层人物跟随行为树。自主返航优先于进离轨请求和普通跟随，
+  所有分支都必须持续满足自动控制授权。
   进轨、夹轨和离轨的严格顺序由 wr_rail_controller 局部状态机负责。
 -->
 <root main_tree_to_execute="MainTree">
@@ -7,6 +8,11 @@
     <ReactiveSequence>
       <AutonomyEnabled/>
       <ReactiveFallback>
+        <Sequence>
+          <ReturnHomeRequested/>
+          <PrepareReturnSurface/>
+          <RunReturnHome/>
+        </Sequence>
         <Sequence>
           <TransitionRequested/>
           <RunRailTransition/>

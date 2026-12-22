@@ -1,0 +1,11 @@
+# 固定返航点。正式使用前在已验收的全局地图中标定 x、y 和 yaw。
+fixed_home_pose:
+  ros__parameters:
+    # approved_map 应与启动参数 map 的完整路径相同。现场核准后才能启用。
+    calibrated: false
+    approved_map: ""
+    frame_id: map
+    x: 0.0
+    y: 0.0
+    yaw: 0.0
+    publish_rate: 1.0

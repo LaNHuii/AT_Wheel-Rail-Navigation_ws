@@ -1,0 +1,1 @@
+t=73.10 mask=0x31 reason=tire hit rail during advance velocity=(0.0, 0.0, 0.0) clamp=(2, 15, 1)

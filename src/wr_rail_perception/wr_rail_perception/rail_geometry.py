@@ -6,7 +6,7 @@ RANSAC 直线提取、双轨间距约束和通行走廊判断。
 line_distance_threshold、expected_spacing 和 minimum_line_points。
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import math
 
 import numpy as np
@@ -34,6 +34,11 @@ class RailGeometryConfig:
     obstacle_corridor_margin: float = 0.10
     obstacle_lookahead: float = 2.0
     minimum_obstacle_points: int = 5
+    # Set a signed lateral prior only when the intended entrance is known.
+    use_entry_prior: int = 0
+    expected_lateral: float = 0.0
+    entry_prior_tolerance: float = 0.20
+    pipe_radius: float = 0.0  # 仅已知尺寸的温室模型开启圆管精拟合
 
 
 @dataclass
@@ -58,6 +63,11 @@ class RailGeometryResult:
     blocked: bool = False
     ground_z: float = 0.0
     reason: str = ''
+    lateral_error: float = 0.0
+    candidate_points: np.ndarray = field(
+        default_factory=lambda: np.empty((0, 3), dtype=np.float64))
+    obstacle_points: np.ndarray = field(
+        default_factory=lambda: np.empty((0, 3), dtype=np.float64))
 
 
 def _estimate_ground_z(z_values, bin_size):
@@ -138,6 +148,76 @@ def _extract_lines(points, config):
     return lines
 
 
+def _ground_plane(xyz):
+    """按纵向分段初始化地面，排除上坡期间不同距离处的高度差。"""
+    x, y, z = xyz.T
+    seeds = []
+    for start in np.arange(.65, 3.85, .25):
+        mask = (x >= start) & (x < start+.25)
+        if mask.sum() >= 12:
+            seeds.append((np.median(x[mask]), np.percentile(z[mask], 30.)))
+    if len(seeds) < 5:
+        return None
+    slope, intercept = np.polyfit(*np.asarray(seeds).T, 1)
+    design = np.column_stack((x, y, np.ones_like(x)))
+    ground = slope*x + intercept
+    for tolerance in (.012, .005, .004):
+        mask = np.abs(z-ground) < tolerance
+        if mask.sum() < 60 or np.ptp(x[mask]) < 1.2 or np.ptp(y[mask]) < .45:
+            return None
+        coeff, _, rank, _ = np.linalg.lstsq(design[mask], z[mask], rcond=None)
+        if rank != 3 or np.linalg.norm(coeff[:2]) > .12:
+            return None
+        ground = design @ coeff
+    return ground
+
+
+def _pipe_axes(points, cfg, entry, ground, lateral, heading):
+    """在直轨段联合拟合双圆管。地面高度和车体俯仰作为干扰量一起估计。"""
+    radius = cfg.pipe_radius
+    x, y, z = points.T
+    c, s = math.cos(heading), math.sin(heading)
+    u = x*c + y*s
+    v = y*c - x*s - lateral
+    side = np.sign(v) * (cfg.expected_spacing / 2.)
+    # 可见起点可能落在坡道中部，额外跳过 70 cm 引坡，排除支架。
+    use = ((u > entry @ np.array([c, s]) + .73)
+           & (np.abs(v-side) < 2*radius) & (z > ground + .025))
+    x, y, z, side = x[use], y[use], z[use], side[use]
+    if len(x) < 16:
+        return None
+    offset, angle, height, pitch = lateral, heading, ground+.05, 0.
+    for _ in range(9):
+        c, s = math.cos(angle), math.sin(angle)
+        u = x*c + y*s
+        h = y*c - x*s - offset - side
+        dz = z-height-pitch*(u-2.)
+        norm = np.maximum(np.hypot(h, dz), 1.e-8)
+        residual = norm-radius
+        a, b = h/norm, dz/norm
+        jac = np.column_stack((a, u*a+pitch*(y*c-x*s)*b, b, (u-2.)*b))
+        weight = 1./np.hypot(1., residual/.002)
+        delta, _, rank, sv = np.linalg.lstsq(
+            jac*weight[:, None], residual*weight, rcond=None)
+        if rank < 4 or sv[0] > 100*sv[-1]:
+            return None
+        offset += delta[0]
+        angle += delta[1]
+        height += delta[2]
+        pitch += delta[3]
+        if max(abs(delta)) < 1.e-7:
+            break
+    if (abs(offset-lateral) > .035 or abs(angle-heading) > .025
+            or abs(angle) > cfg.maximum_heading or abs(pitch) > .12
+            or np.median(np.abs(residual)) > .0025):
+        return None
+    for mask in (side > 0, side < 0):
+        good = mask & (np.abs(residual) < .004)
+        if good.sum() < 8 or np.ptp(u[good]) < .45:
+            return None
+    return float(offset), float(angle)
+
+
 def detect_rail_geometry(points, config=None):
     """检测双轨入口位姿、几何置信度与轨内障碍状态。"""
     cfg = config or RailGeometryConfig()
@@ -156,14 +236,20 @@ def detect_rail_geometry(points, config=None):
     ground_z = _estimate_ground_z(xyz[:, 2], cfg.ground_bin_size)
     if ground_z is None:
         return RailGeometryResult(False, reason='ground height unavailable')
-    height = xyz[:, 2] - ground_z
-    candidates = xyz[
-        (height >= cfg.rail_min_height) & (height <= cfg.rail_max_height), :2]
+    ground = _ground_plane(xyz) if cfg.pipe_radius > 0. else ground_z
+    if ground is None:
+        return RailGeometryResult(False, reason='insufficient ground plane support')
+    height = xyz[:, 2] - ground
+    rail_band = (height >= cfg.rail_min_height) & (height <= cfg.rail_max_height)
+    candidate_points = xyz[rail_band]
+    candidates = candidate_points[:, :2]
     if candidates.shape[0] < 2 * cfg.minimum_line_points:
-        return RailGeometryResult(False, ground_z=ground_z, reason='insufficient rail-height points')
+        return RailGeometryResult(
+            False, ground_z=ground_z, reason='insufficient rail-height points',
+            candidate_points=candidate_points)
     # RANSAC 只生成候选线，后续还必须通过平行度、间距和可见长度约束。
     lines = _extract_lines(candidates, cfg)
-    best = None
+    pairs = []
     for left_index in range(len(lines)):
         for right_index in range(left_index + 1, len(lines)):
             first = lines[left_index]
@@ -180,21 +266,43 @@ def detect_rail_geometry(points, config=None):
             spacing_error = abs(spacing - cfg.expected_spacing)
             if spacing_error > cfg.spacing_tolerance:
                 continue
-            visible = min(first.length, second.length)
-            residual = first.residual + second.residual
-            score = (
-                visible
-                - 2.0 * spacing_error
-                - 2.0 * parallel_error
-                - residual
-            )
-            if best is None or score > best[0]:
-                best = (score, first, second, direction, spacing, visible, parallel_error)
-    if best is None:
-        return RailGeometryResult(False, ground_z=ground_z, reason='no valid parallel rail pair')
-    _, first, second, direction, spacing, visible, parallel_error = best
+            starts = [float(line.first_point @ direction) for line in (first, second)]
+            ends = [start + line.length * float(line.direction @ direction)
+                    for start, line in zip(starts, (first, second))]
+            visible = min(ends) - max(starts)
+            if visible < cfg.minimum_visible_length:
+                continue
+            offset = float(0.5 * (first.point + second.point) @ normal)
+            if cfg.use_entry_prior and not abs(offset - cfg.expected_lateral) <= cfg.entry_prior_tolerance:
+                continue
+            pairs.append((first, second, direction, spacing, visible, parallel_error))
+    if len(pairs) > 1:
+        return RailGeometryResult(
+            False, ground_z=ground_z, reason='ambiguous parallel rail pairs',
+            candidate_points=candidate_points)
+    if not pairs:
+        return RailGeometryResult(
+            False, ground_z=ground_z, reason='no valid parallel rail pair',
+            candidate_points=candidate_points)
+    first, second, direction, spacing, visible, parallel_error = pairs[0]
     entry = 0.5 * (first.first_point + second.first_point)
     heading = math.atan2(float(direction[1]), float(direction[0]))
+    normal = np.array([-direction[1], direction[0]])
+    centre_point = 0.5 * (first.point + second.point)
+    # 横向误差定义为车体原点到双轨中心线的有符号垂直距离。
+    # 正值表示中心线位于 base_link 左侧，负值表示位于右侧。
+    lateral_error = float(np.dot(centre_point, normal))
+    if cfg.pipe_radius > 0.:
+        level = candidate_points.copy()
+        level[:, 2] = height[rail_band]
+        refined = _pipe_axes(level, cfg, entry, 0., lateral_error, heading)
+        if refined is None:
+            return RailGeometryResult(False, ground_z=ground_z, reason='unreliable pipe fit',
+                                      candidate_points=candidate_points)
+        lateral_error, heading = refined
+        direction = np.array([math.cos(heading), math.sin(heading)])
+        normal = np.array([-direction[1], direction[0]])
+        entry = (entry @ direction) * direction + lateral_error * normal
     spacing_score = 1.0 - abs(spacing - cfg.expected_spacing) / cfg.spacing_tolerance
     parallel_score = 1.0 - parallel_error / cfg.maximum_parallel_error
     length_score = min(1.0, visible / 2.0)
@@ -202,8 +310,8 @@ def detect_rail_geometry(points, config=None):
         0.45 * spacing_score + 0.30 * parallel_score + 0.25 * length_score,
         0.0, 1.0))
     along = (xyz[:, :2] - entry) @ direction
-    across = np.abs((xyz[:, :2] - entry) @ np.array([-direction[1], direction[0]]))
-    obstacle_height = xyz[:, 2] - ground_z
+    across = np.abs((xyz[:, :2] - entry) @ normal)
+    obstacle_height = height
     # 通行性判断使用双轨中心走廊。obstacle_lookahead、高度和点数阈值
     # 在 rail_perception.yaml 调节；阈值偏小更保守，但更容易误停。
     obstacle = (
@@ -212,6 +320,7 @@ def detect_rail_geometry(points, config=None):
         & (obstacle_height >= cfg.obstacle_min_height)
     )
     blocked = int(np.count_nonzero(obstacle)) >= cfg.minimum_obstacle_points
+    obstacle_points = xyz[obstacle]
     return RailGeometryResult(
         True,
         entry_x=float(entry[0]),
@@ -223,4 +332,75 @@ def detect_rail_geometry(points, config=None):
         blocked=blocked,
         ground_z=ground_z,
         reason='parallel rail pair detected',
+        lateral_error=lateral_error,
+        candidate_points=candidate_points,
+        obstacle_points=obstacle_points,
     )
+
+
+class EntranceConfirmation:
+    """Require three consistent clear observations. Blockage is never delayed."""
+    def __init__(self):
+        self.last_ns = 0
+        self.reset()
+
+    def reset(self):
+        self.reference = None
+        self.count = 0
+
+    def accept(self, result, stamp_ns):
+        if stamp_ns <= self.last_ns:
+            self.reset()
+            return False
+        dt = stamp_ns - self.last_ns
+        self.last_ns = stamp_ns
+        obs = (result.lateral_error, result.heading, result.spacing)
+        if not result.detected or result.blocked or not all(math.isfinite(x) for x in obs):
+            self.reset()
+            return False
+        if (self.reference is None or dt > 250000000 or
+                any(abs(x-y)>tol for x,y,tol in zip(obs,self.reference,(.08,.08,.06)))):
+            self.reset()
+        self.reference = obs
+        self.count = min(3, self.count+1)
+        return self.count == 3
+
+
+class MotionWindow:
+    """Three base-frame clouds transformed via time-matched odom poses."""
+    def __init__(self):
+        self.frames = []
+
+    def push(self, stamp, points, rotation, translation):
+        if (stamp <= 0 or not np.isfinite(translation).all() or
+                not np.allclose(rotation.T @ rotation, np.eye(3), atol=1e-6)
+                or np.linalg.det(rotation) < 0):
+            self.frames.clear()
+            raise ValueError('invalid odometry transform')
+        if self.frames:
+            prev, _, r, t = self.frames[-1]
+            if (not 0 < stamp-prev <= 150000000 or np.linalg.norm(translation-t) > .12
+                    or np.trace(rotation.T @ r) < 1+2*math.cos(.15)):
+                self.frames.clear()
+        self.frames.append((stamp, points, rotation, translation))
+        self.frames = self.frames[-3:]
+        if len(self.frames)<3 or stamp-self.frames[0][0]>250000000:
+            return None
+        return np.vstack([(p @ r.T + (t-translation)) @ rotation
+                          for _,p,r,t in self.frames])
+
+def combine_results(single, merged):
+    """Retain single-frame detail and propagate vetoes from either view."""
+    ambiguous = 'ambiguous parallel rail pairs'
+    if single.blocked or single.reason == ambiguous:
+        return single
+    if merged.blocked or merged.reason == ambiguous:
+        return merged
+    if single.detected and merged.detected:
+        if (abs(single.heading-merged.heading)>.08 or
+                abs(single.lateral_error-merged.lateral_error)>.08):
+            return RailGeometryResult(False, reason=ambiguous)
+    if not single.detected and single.reason in (
+            'no valid parallel rail pair', 'insufficient rail-height points'):
+        return merged
+    return single

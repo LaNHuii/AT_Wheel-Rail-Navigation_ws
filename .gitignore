@@ -5,3 +5,6 @@ log/
 *.pyc
 __pycache__/
 external/
+
+# 阶段 A 补丁回滚备份（本地保留，不入库）
+*.stage_a.bak

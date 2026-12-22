@@ -1,0 +1,13 @@
+controller,planner,rate_rad_s,state,path_m,margin_m,end_m,yaw_deg,model_s,max_steer_error_rad,disputed_cells
+FollowPath,Smac2D,1,checked,61.058,0.0973,0.008,4.262,494.05,1.3535,9
+DWB,Smac2D,1,checked,60.871,0.159,0.078,4.495,321.65,1.0232,8
+FollowPath,NavFn,1,checked,61.236,0.0961,0.0107,4.458,468.95,0.8132,8
+DWB,NavFn,1,checked,61.074,0.1536,0.1035,4.614,321.05,0.8278,9
+FollowPath,Smac2D,2,checked,61.055,0.0979,0.0074,4.378,493.95,0.6177,9
+DWB,Smac2D,2,checked,61.034,0.1196,0.1364,4.582,321.35,0.5928,8
+FollowPath,NavFn,2,checked,61.234,0.0964,0.0101,4.324,468.95,0.2855,8
+DWB,NavFn,2,checked,61.265,0.1501,0.1367,4.645,321.85,0.5497,9
+FollowPath,Smac2D,100,checked,61.055,0.0981,0.0074,4.27,494.1,0.0,9
+DWB,Smac2D,100,checked,61.213,0.1283,0.1346,4.586,320.5,0.0,8
+FollowPath,NavFn,100,checked,61.234,0.0964,0.01,4.281,468.7,0.0,8
+DWB,NavFn,100,checked,61.447,0.1544,0.1398,4.546,321.45,0.0,9

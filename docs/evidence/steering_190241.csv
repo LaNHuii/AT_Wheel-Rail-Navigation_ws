@@ -1,0 +1,6 @@
+track,attempt,first_cmd_s,first_rolling_s,wait_s,samples,rolling_samples,max_rolling_angle_error_rad,max_pre_roll_encoder_mm
+R1,1,36.9,37.75,0.85,50,34,0.024299,0.0
+R1,2,40.55,41.4,0.85,30,14,0.033925,0.0
+R1,3,43.25,43.8,0.55,18,8,0.023198,0.0
+R1,4,44.95,45.45,0.5,18,9,0.03106,0.0
+R1,5,46.65,47.2,0.55,18,8,0.025666,0.0

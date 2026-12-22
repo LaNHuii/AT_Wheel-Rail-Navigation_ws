@@ -90,9 +90,18 @@ CanFdFrame make_frame(
 bool valid(
   const CanFdFrame & frame, std::uint32_t id, MessageType type, std::uint8_t minimum_length)
 {
-  return frame.id == id && frame.length >= minimum_length &&
-         frame.length <= kMaxDataLength && frame.data[0] == kProtocolVersion &&
-         frame.data[1] == static_cast<std::uint8_t>(type);
+  // SDK 线上长度使用标准 DLC，逻辑负载后的填充字节必须为零。
+  const auto wire_length = minimum_length == 52 ? 64U :
+    minimum_length == 36 ? 48U : minimum_length == 17 ? 20U : minimum_length;
+  if (frame.id != id || frame.length != wire_length || frame.data[0] != kProtocolVersion ||
+    frame.data[1] != static_cast<std::uint8_t>(type) || get_u16(frame, 2) != 0)
+  {
+    return false;
+  }
+  for (std::size_t i = minimum_length; i < wire_length; ++i) {
+    if (frame.data[i] != 0) {return false;}
+  }
+  return true;
 }
 
 }  // namespace
@@ -100,7 +109,7 @@ bool valid(
 CanFdFrame encode(const ChassisCommand & value)
 {
   auto frame = make_frame(
-    kIdChassisCommand, MessageType::kChassisCommand, value.frame_sequence, 28);
+    kIdChassisCommand, MessageType::kChassisCommand, value.frame_sequence, 32);
   put_float(frame, 8, value.vx);
   put_float(frame, 12, value.vy);
   put_float(frame, 16, value.wz);

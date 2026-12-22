@@ -43,7 +43,11 @@ public:
     command_rate_ = declare_parameter("command_rate", 50.0);
     receive_rate_ = declare_parameter("receive_rate", 500.0);
     time_sync_rate_ = declare_parameter("time_sync_rate", 1.0);
-    valid_for_ms_ = static_cast<std::uint16_t>(declare_parameter<int>("valid_for_ms", 200));
+    const auto validity = declare_parameter<int>("valid_for_ms", 200);
+    if (validity < 1 || validity > 200) {
+      throw std::invalid_argument("feat/sdk requires valid_for_ms in [1,200]");
+    }
+    valid_for_ms_ = static_cast<std::uint16_t>(validity);
     upstream_command_timeout_ = declare_parameter("upstream_command_timeout", 0.25);
     module_state_timeout_ = declare_parameter("module_state_timeout", 0.20);
     angular_covariance_ = declare_parameter<std::vector<double>>(

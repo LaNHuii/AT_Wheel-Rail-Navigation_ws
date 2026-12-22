@@ -116,6 +116,13 @@ class PersonFollowNode(Node):
 
     def on_target(self, message):
         with self.lock:
+            stamp = message.header.stamp
+            ns = stamp.sec * 10**9 + stamp.nanosec
+            if (message.header.frame_id != 'base_link' or ns <= getattr(self, 'last_target_ns', 0)
+                    or not 0 <= self.get_clock().now().nanoseconds - ns <= self.target_timeout * 1e9):
+                self.target = None
+                return
+            self.last_target_ns = ns
             self.target = message
             self.target_received_at = time.monotonic()
 
@@ -185,8 +192,12 @@ class PersonFollowNode(Node):
             final_binding = self.logic.bound_binding_id
             self.logic.stop()
             self.active_goal = None
-            self.publish_zero()
-        goal_handle.abort()
+            # ROS 上下文已停止时，发布器和 Action goal handle
+            # 可能已进入销毁流程，不再调用 publish/abort。
+            if rclpy.ok():
+                self.publish_zero()
+        if rclpy.ok():
+            goal_handle.abort()
         result.success = False
         result.result_code = FollowPerson.Result.RESULT_STOPPED
         result.final_binding_id = final_binding
@@ -196,7 +207,8 @@ class PersonFollowNode(Node):
     def current_inputs(self, now):
         # 三类输入分别超时。target_timeout、safety_timeout 和 chassis_timeout
         # 过小会导致频繁停车，过大会延迟故障停车，均在跟随 YAML 中调整。
-        target_fresh = self.target is not None and now - self.target_received_at <= self.target_timeout
+        target_fresh = (self.target is not None and now - self.target_received_at <= self.target_timeout
+                        and 0 <= self.get_clock().now().nanoseconds - self.last_target_ns <= self.target_timeout * 1e9)
         safety_fresh = (
             self.safety is not None and now - self.safety_received_at <= self.safety_timeout
             and self.safety.data_fresh)
@@ -223,6 +235,7 @@ class PersonFollowNode(Node):
             data.suggested_lateral_velocity = float(
                 self.safety.suggested_lateral_velocity)
         if target_fresh:
+            data.observation_ns = self.last_target_ns
             data.target_state = int(self.target.tracking_state)
             data.target_session_id = int(self.target.session_id)
             data.binding_id = int(self.target.binding_id)
@@ -252,7 +265,8 @@ class PersonFollowNode(Node):
             status.header.stamp = self.get_clock().now().to_msg()
             status.header.frame_id = 'base_link'
             status.state = output.state
-            status.session_id = self.logic.config.requested_session_id
+            status.session_id = (self.logic.session if self.logic.session is not None
+                                 else self.logic.config.requested_session_id)
             status.binding_id = self.logic.bound_binding_id
             status.tracker_id = inputs.tracker_id
             status.chassis_mode = inputs.chassis_mode

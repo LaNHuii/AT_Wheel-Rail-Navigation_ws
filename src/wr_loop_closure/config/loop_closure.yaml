@@ -1,0 +1,38 @@
+# FAST-LIO回环后端参数。Scan Context只提候选，GICP门控通过后才加入位姿图。
+fastlio_loop_closure:
+  ros__parameters:
+    odometry_topic: /Odometry
+    body_cloud_topic: /cloud_registered_body
+    map_frame: camera_init
+
+    keyframe_distance: 1.0
+    keyframe_angle: 0.261799
+    keyframe_minimum_time: 0.50
+    maximum_sync_error: 0.12
+    voxel_size: 0.20
+    minimum_range: 0.50
+    maximum_range: 40.0
+
+    scan_context_rings: 20
+    scan_context_sectors: 60
+    scan_context_maximum_radius: 40.0
+    scan_context_height_offset: 3.0
+    scan_context_candidate_count: 10
+    scan_context_exclude_recent: 30
+    scan_context_maximum_distance: 0.18
+
+    gicp_maximum_correspondence: 1.50
+    gicp_maximum_iterations: 60
+    gicp_maximum_fitness: 0.30
+    maximum_translation_correction: 5.0
+    maximum_yaw_correction: 0.785398
+
+    odometry_translation_weight: 10.0
+    odometry_rotation_weight: 10.0
+    loop_translation_weight: 20.0
+    loop_rotation_weight: 20.0
+
+    optimized_map_voxel_size: 0.12
+    optimized_map_path: /tmp/wr_fastlio_optimized_map.pcd
+    trajectory_csv_path: /tmp/wr_loop_closure_trajectory.csv
+    loop_csv_path: /tmp/wr_loop_closure_edges.csv

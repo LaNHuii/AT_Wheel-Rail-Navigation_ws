@@ -1,0 +1,150 @@
+Report directory /home/lan/文档/ChatGPT/蓝景晖-轮轨/AT_Wheel-Rail-Navigation_ws/log/offline_20261222_133448_nlWX
+Mission cases completed 14
+Starting >>> wr_interfaces
+Starting >>> wr_description
+Finished <<< wr_description [0.09s]
+Starting >>> wr_loop_closure
+Finished <<< wr_loop_closure [0.15s]
+[Processing: wr_interfaces]
+Finished <<< wr_interfaces [30.3s]
+Starting >>> wr_person_following
+Starting >>> wr_chassis_gateway
+Finished <<< wr_chassis_gateway [0.53s]
+Starting >>> wr_global_navigation
+Finished <<< wr_person_following [1.18s]
+Starting >>> wr_localization
+Finished <<< wr_global_navigation [0.80s]
+Starting >>> wr_rail_perception
+Finished <<< wr_localization [0.68s]
+Starting >>> wr_task_manager
+Finished <<< wr_rail_perception [0.71s]
+Starting >>> wr_rail_controller
+Finished <<< wr_rail_controller [1.05s]
+Starting >>> wr_lidar_safety
+Finished <<< wr_lidar_safety [22.3s]
+Starting >>> wr_runtime_monitor
+Finished <<< wr_task_manager [32.2s]
+Starting >>> wr_swerve_controller
+Finished <<< wr_swerve_controller [0.16s]
+Starting >>> wr_gazebo
+Finished <<< wr_gazebo [0.17s]
+[Processing: wr_runtime_monitor]
+Finished <<< wr_runtime_monitor [39.0s]
+Starting >>> wr_bringup
+[Processing: wr_bringup]
+Finished <<< wr_bringup [30.6s]
+
+Summary: 15 packages finished [2min 6s]
+Build complete. Overlay: /tmp/wr_final22/install/setup.bash
+........................................................................ [ 34%]
+........................................................................ [ 69%]
+..............................................................           [100%]
+=============================== warnings summary ===============================
+../../../../../../opt/ros/humble/local/lib/python3.10/dist-packages/xacro/__init__.py:115
+  /opt/ros/humble/local/lib/python3.10/dist-packages/xacro/__init__.py:115: DeprecationWarning: private variables, such as '_ConstructUnits__ConstructUnitsValue', will be normal attributes in 3.11
+    __ConstructUnitsValue = collections.namedtuple('__ConstructUnitsValue', ['tag', 'conversion_constant'])
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+206 passed, 1 warning in 1.53s
+Internal ctest changing into directory: BUILD_ROOT/build/wr_chassis_gateway
+Test project BUILD_ROOT/build/wr_chassis_gateway
+    Start 1: test_velocity_limiter
+1/2 Test #1: test_velocity_limiter ............   Passed    0.05 sec
+    Start 2: test_can_protocol
+2/2 Test #2: test_can_protocol ................   Passed    0.05 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+gtest    =   0.10 sec*proc (2 tests)
+
+Total Test time (real) =   0.10 sec
+Internal ctest changing into directory: BUILD_ROOT/build/wr_loop_closure
+Test project BUILD_ROOT/build/wr_loop_closure
+    Start 1: test_scan_context
+1/2 Test #1: test_scan_context ................   Passed    0.05 sec
+    Start 2: test_pose_graph
+2/2 Test #2: test_pose_graph ..................   Passed    0.05 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+gtest    =   0.10 sec*proc (2 tests)
+
+Total Test time (real) =   0.11 sec
+Internal ctest changing into directory: BUILD_ROOT/build/wr_swerve_controller
+Test project BUILD_ROOT/build/wr_swerve_controller
+    Start 1: test_swerve_kinematics
+1/1 Test #1: test_swerve_kinematics ...........   Passed    0.05 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+gtest    =   0.05 sec*proc (1 test)
+
+Total Test time (real) =   0.05 sec
+Internal ctest changing into directory: BUILD_ROOT/build/wr_task_manager
+Test project BUILD_ROOT/build/wr_task_manager
+      Start  1: entry_guard
+ 1/19 Test  #1: entry_guard ......................   Passed    0.00 sec
+      Start  2: return_tree
+ 2/19 Test  #2: return_tree ......................   Passed    0.00 sec
+      Start  3: return_old_home
+ 3/19 Test  #3: return_old_home ..................   Passed    1.38 sec
+      Start  4: return_changed_home
+ 4/19 Test  #4: return_changed_home ..............   Passed    1.42 sec
+      Start  5: return_normal
+ 5/19 Test  #5: return_normal ....................   Passed    1.43 sec
+      Start  6: return_repeat
+ 6/19 Test  #6: return_repeat ....................   Passed    1.43 sec
+      Start  7: return_rail
+ 7/19 Test  #7: return_rail ......................   Passed    1.42 sec
+      Start  8: return_rail_failed
+ 8/19 Test  #8: return_rail_failed ...............   Passed    1.37 sec
+      Start  9: return_rail_wait
+ 9/19 Test  #9: return_rail_wait .................   Passed    2.10 sec
+      Start 10: return_rail_reject
+10/19 Test #10: return_rail_reject ...............   Passed    1.38 sec
+      Start 11: return_reject
+11/19 Test #11: return_reject ....................   Passed    1.43 sec
+      Start 12: return_no_home
+12/19 Test #12: return_no_home ...................   Passed    1.41 sec
+      Start 13: return_lost
+13/19 Test #13: return_lost ......................   Passed    1.40 sec
+      Start 14: return_stale
+14/19 Test #14: return_stale .....................   Passed    2.04 sec
+      Start 15: return_delayed
+15/19 Test #15: return_delayed ...................   Passed    1.34 sec
+      Start 16: return_manual
+16/19 Test #16: return_manual ....................   Passed    1.35 sec
+      Start 17: return_fault
+17/19 Test #17: return_fault .....................   Passed    1.35 sec
+      Start 18: return_cancel
+18/19 Test #18: return_cancel ....................   Passed    2.05 sec
+      Start 19: return_chassis_timeout
+19/19 Test #19: return_chassis_timeout ...........   Passed    1.34 sec
+
+100% tests passed, 0 tests failed out of 19
+
+Total Test time (real) =  25.66 sec
+CHECK disabled PASS 0 commands
+CHECK absent PASS 0 commands
+CHECK normal PASS 54 commands
+CHECK rear_blocked PASS 7 commands
+CHECK cancel PASS 5 commands
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.002s
+
+OK
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 3.027s
+
+OK
+CHECK rail_tf_sparse PASS [3, 3, 0, 0, 1, 2, 4]
+CHECK uncalibrated PASS requests 0
+CHECK wrong_map PASS requests 0
+CHECK calibrated PASS requests 2
+CHECK localization_jump PASS
+All requested offline checks finished. No physical entry or Nav2 execution.

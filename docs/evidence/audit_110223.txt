@@ -1,0 +1,2 @@
+enter/align 36.95 45.1 ticks 164 aligned_ticks 0 forward_ticks 0 first_forward_and_scan_count none max_moving_axle_mm n/a
+No out-of-tolerance forward command in recorded interval. Does not certify completion.

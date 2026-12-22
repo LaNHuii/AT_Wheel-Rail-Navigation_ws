@@ -6,7 +6,14 @@ import re
 import xacro
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.actions import (
+    DeclareLaunchArgument,
+    ExecuteProcess,
+    GroupAction,
+    IncludeLaunchDescription,
+    SetEnvironmentVariable,
+)
+from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
@@ -15,27 +22,46 @@ from launch_ros.actions import Node
 def generate_launch_description():
     gazebo_share = get_package_share_directory('gazebo_ros')
     simulation_share = get_package_share_directory('wr_gazebo')
+    description_share = get_package_share_directory('wr_description')
     gateway_share = get_package_share_directory('wr_chassis_gateway')
     model = os.path.join(simulation_share, 'urdf', 'wr_chassis_gazebo.urdf.xacro')
     world = os.path.join(simulation_share, 'worlds', 'flat_concrete.world')
     controllers = os.path.join(simulation_share, 'config', 'gazebo_controllers.yaml')
     gateway_parameters = os.path.join(gateway_share, 'config', 'chassis_gateway.yaml')
     gui = LaunchConfiguration('gui')
+    gazebo_model_path = os.pathsep.join(filter(None, [
+        os.path.dirname(description_share),
+        os.environ.get('GAZEBO_MODEL_PATH', ''),
+        '/usr/share/gazebo-11/models',
+    ]))
 
     expanded_xml = xacro.process_file(model).toxml()
     robot_description = re.sub(r'<!--.*?-->', '', expanded_xml, flags=re.DOTALL)
 
-    gazebo = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(
-            os.path.join(gazebo_share, 'launch', 'gazebo.launch.py')
+    # 隔离用户 Gazebo 模型缓存，避免 GUI 扫描大量 tar.gz 时假死。
+    gazebo = GroupAction(actions=[
+        SetEnvironmentVariable('HOME', '/tmp/wr_gazebo_demo_home'),
+        SetEnvironmentVariable('GAZEBO_MODEL_DATABASE_URI', ''),
+        SetEnvironmentVariable('GAZEBO_MODEL_PATH', gazebo_model_path),
+        IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(
+                os.path.join(gazebo_share, 'launch', 'gzserver.launch.py')
+            ),
+            launch_arguments={
+                'world': world,
+                'verbose': 'false',
+                'pause': 'false',
+            }.items(),
         ),
-        launch_arguments={
-            'world': world,
-            'gui': gui,
-            'verbose': 'false',
-            'pause': 'false',
-        }.items(),
-    )
+        # 不加载仅用于寿命周期提示的 EOL GUI 插件，避免其触发
+        # Gazebo Classic 相机指针断言；场景渲染和 ROS 仿真功能不受影响。
+        ExecuteProcess(
+            cmd=['gzclient'],
+            output='screen',
+            additional_env={'GAZEBO_MODEL_PATH': gazebo_model_path},
+            condition=IfCondition(gui),
+        ),
+    ])
 
     return LaunchDescription([
         DeclareLaunchArgument(

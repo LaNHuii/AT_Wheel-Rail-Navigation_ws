@@ -8,11 +8,12 @@ from launch_ros.actions import Node
 
 sys.path.insert(0, os.path.dirname(__file__))
 
-from rail_simulation import generate_rail_launch
+from rail_simulation import add_simulated_rail_constraint, generate_rail_launch
 
 
 def generate_launch_description():
-    description = generate_rail_launch('u_rail_entry.world', spawn_x=-1.8)
+    description = generate_rail_launch(
+        'u_rail_entry.world', spawn_x=-1.8, module_y_offset=0.046)
     # 替换自由路面控制器：分阶段上轨监督器在进轨期间拥有关节命令权。
     # 速度话题仍位于 cmd_vel_guard 安全约束之后。
     description.entities.pop()
@@ -31,4 +32,5 @@ def generate_launch_description():
         ],
         output='screen',
     ))
+    add_simulated_rail_constraint(description)
     return description

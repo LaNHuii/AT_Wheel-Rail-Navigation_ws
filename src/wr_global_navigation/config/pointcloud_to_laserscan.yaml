@@ -1,0 +1,16 @@
+# 将 base_link 中的一段三维点云投影为Nav2/AMCL基线使用的LaserScan。
+# MID-360S实装后必须根据20度前倾姿态和车体遮挡重新标定高度带。
+pointcloud_to_laserscan:
+  ros__parameters:
+    target_frame: base_link
+    transform_tolerance: 0.05
+    min_height: 0.05
+    max_height: 1.20
+    angle_min: -3.141592654
+    angle_max: 3.141592654
+    angle_increment: 0.008726646
+    scan_time: 0.10
+    range_min: 0.20
+    range_max: 20.0
+    use_inf: true
+    inf_epsilon: 1.0

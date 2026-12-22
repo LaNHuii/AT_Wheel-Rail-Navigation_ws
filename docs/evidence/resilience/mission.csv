@@ -1,0 +1,15 @@
+scenario,result,goals,exits,hold_ticks,synthetic_seconds,reason
+normal,home,R1 L2 R3 home,R1 L2 R3,0,327.4,
+guide_loss,home,R1 L2 R3 home,R1 L2 R3,10,327.9,
+guide_change,home,R1 L2 R3 home,R1 L2 R3,10,327.9,
+stationary,home,R1 L2 R3 home,R1 L2 R3,10,327.9,
+obstacle,home,R1 L2 R3 home,R1 L2 R3,10,327.9,
+stale_scan,home,R1 L2 R3 home,R1 L2 R3,10,327.9,
+low_on_rail,home,R1 home,R1,0,45.4,
+return_on_rail,home,R1 home,R1,0,45.4,
+low_on_road,home,R1 home,,0,0.2,
+return_during_reverse,home,R1 home,R1,0,109.2,
+lost_localization,home,R1 L2 R3 home,R1 L2 R3,10,327.9,
+manual_takeover,stopped,R1,,0,5.15,manual takeover; do not resume previous goal
+exit_contact,stopped,R1,,0,109.0,exit surface contact or missing feedback
+nav_failure,stopped,R1,,0,0.05,Nav2 failed

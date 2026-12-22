@@ -1,0 +1,10 @@
+test_anchor_selection (__main__.Checks) ... ok
+test_compressed_capture (__main__.Checks) ... ok
+test_one_million_control_ticks (__main__.Checks) ... ok
+test_replan_without_clearing (__main__.Checks) ... ok
+test_rotation_envelope (__main__.Checks) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 3.268s
+
+OK

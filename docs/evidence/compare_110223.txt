@@ -1,0 +1,5 @@
+Common observation window 7.35 s from first alignment status sample
+run  t0  t1  dx_centroid_mm  dx_map_mm  entry_change_mm  max_abs_centroid_mm
+mission_105732 36.65 44.00 102.3 -6.0 -106.0 102.3
+mission_110223 36.95 44.30 -8.8 5.0 -7.0 11.5
+Contact-patch centroids are a diagnostic proxy and move with steering angle.

@@ -9,6 +9,8 @@ export PATH="/usr/bin:/bin:${PATH}"
 unset PYTHONHOME
 unset PYTHONPATH
 
+set +u
 source /opt/ros/humble/setup.bash
+set -u
 cd "${workspace_dir}"
 colcon build --symlink-install "$@"

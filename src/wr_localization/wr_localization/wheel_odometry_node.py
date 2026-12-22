@@ -1,6 +1,6 @@
 """轮速里程计 ROS 2 节点。
 
-节点从 ChassisState.measured_twist 积分得到 odom->base_link 位姿，
+节点从 ChassisState.measured_twist 积分得到 odom->base_footprint 位姿，
 为本地跟随控制和作业轨迹记录提供连续里程。
 协方差和 max_dt 在本节点的 ROS 参数中调节，融合开关位于 config/local_ekf.yaml。
 """
@@ -19,7 +19,7 @@ class WheelOdometryNode(Node):
     def __init__(self) -> None:
         super().__init__('wheel_odometry')
         self.declare_parameter('odom_frame', 'odom_wheel')
-        self.declare_parameter('base_frame', 'base_link')
+        self.declare_parameter('base_frame', 'base_footprint')
         self.declare_parameter('max_dt', 0.25)
         self.declare_parameter('position_variance', 0.04)
         self.declare_parameter('yaw_variance', 0.09)

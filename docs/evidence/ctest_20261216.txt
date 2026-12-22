@@ -1,0 +1,37 @@
+Internal ctest changing into directory: BUILD_ROOT/build/wr_chassis_gateway
+Test project BUILD_ROOT/build/wr_chassis_gateway
+    Start 1: test_velocity_limiter
+1/2 Test #1: test_velocity_limiter ............   Passed    0.05 sec
+    Start 2: test_can_protocol
+2/2 Test #2: test_can_protocol ................   Passed    0.05 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+gtest    =   0.10 sec*proc (2 tests)
+
+Total Test time (real) =   0.10 sec
+Internal ctest changing into directory: BUILD_ROOT/build/wr_loop_closure
+Test project BUILD_ROOT/build/wr_loop_closure
+    Start 1: test_scan_context
+1/2 Test #1: test_scan_context ................   Passed    0.05 sec
+    Start 2: test_pose_graph
+2/2 Test #2: test_pose_graph ..................   Passed    0.05 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Label Time Summary:
+gtest    =   0.10 sec*proc (2 tests)
+
+Total Test time (real) =   0.11 sec
+Internal ctest changing into directory: BUILD_ROOT/build/wr_swerve_controller
+Test project BUILD_ROOT/build/wr_swerve_controller
+    Start 1: test_swerve_kinematics
+1/1 Test #1: test_swerve_kinematics ...........   Passed    0.05 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+gtest    =   0.05 sec*proc (1 test)
+
+Total Test time (real) =   0.05 sec

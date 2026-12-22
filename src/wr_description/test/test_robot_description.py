@@ -79,7 +79,10 @@ def test_cad_mass_and_primitive_contact_geometry():
         tire = collisions['tire_collision'].find('geometry/cylinder')
         roller = collisions['rail_roller_collision'].find('geometry/cylinder')
         assert math.isclose(float(tire.attrib['radius']), 0.0935, abs_tol=1e-9)
-        assert math.isclose(float(roller.attrib['radius']), 0.075, abs_tol=1e-9)
+        # 承轨接触体必须对应轮胎内侧的白色圆柱，
+        # 而不是后方直径更大的轮盘。
+        assert math.isclose(float(roller.attrib['radius']), 0.040, abs_tol=1e-9)
+        assert math.isclose(float(roller.attrib['length']), 0.055, abs_tol=1e-9)
 
 
 def test_required_sensor_frames_are_present():

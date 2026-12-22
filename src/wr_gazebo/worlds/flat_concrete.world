@@ -39,6 +39,36 @@
       </link>
     </model>
 
+    <!--
+      可见的人物替身。demo_follow_target.py 只负责移动该模型，
+      人车距离由 Gazebo 中人物和底盘的实际位姿计算，不再直接填入距离。
+    -->
+    <model name="demo_person">
+      <static>true</static>
+      <pose>1.45 0 0 0 0 0</pose>
+      <link name="body_link">
+        <collision name="body_collision">
+          <pose>0 0 0.68 0 0 0</pose>
+          <geometry><cylinder><radius>0.16</radius><length>1.10</length></cylinder></geometry>
+        </collision>
+        <visual name="body_visual">
+          <pose>0 0 0.68 0 0 0</pose>
+          <geometry><cylinder><radius>0.16</radius><length>1.10</length></cylinder></geometry>
+          <material><ambient>0.10 0.35 0.80 1</ambient><diffuse>0.15 0.45 0.95 1</diffuse></material>
+        </visual>
+        <visual name="head_visual">
+          <pose>0 0 1.35 0 0 0</pose>
+          <geometry><sphere><radius>0.13</radius></sphere></geometry>
+          <material><ambient>0.92 0.68 0.48 1</ambient><diffuse>0.95 0.72 0.52 1</diffuse></material>
+        </visual>
+        <visual name="direction_visual">
+          <pose>0.19 0 0.82 0 1.57079632679 0</pose>
+          <geometry><box><size>0.22 0.05 0.05</size></box></geometry>
+          <material><ambient>0.95 0.20 0.10 1</ambient><diffuse>1.0 0.25 0.10 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
     <include><uri>model://sun</uri></include>
   </world>
 </sdf>

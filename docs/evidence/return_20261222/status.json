@@ -1,0 +1,11 @@
+{
+  "offline_only": true,
+  "approved_for_robot": false,
+  "map_vote_frames": 3455,
+  "review_cells": 10,
+  "repeated_cells": 6,
+  "query_count": 402,
+  "sequence_rejected": 122,
+  "separation_median_m": 0.124214105,
+  "separation_p95_m": 4.0985546
+}
